@@ -1,0 +1,2666 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDX Store — Official ParadoX Gaming Merch</title>
+    <meta
+      name="description"
+      content="Shop official ParadoX Gaming merchandise. Pro jerseys, limited drops. Built for those who compete at the highest level."
+    />
+    <link rel="canonical" href="https://paradoxgaming.com/store.html" />
+    <link rel="icon" type="image/png" href="assets/paradox-logo.png" />
+    <link rel="apple-touch-icon" href="assets/paradox-logo.png" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://js.paystack.co/v2/inline.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              barlow: ["Barlow Condensed", "sans-serif"],
+              inter: ["Inter", "sans-serif"],
+            },
+            colors: {
+              red: {
+                500: "#df2122",
+                600: "#df2122",
+                700: "#440000",
+                900: "#440000",
+              },
+            },
+            boxShadow: {
+              glow: "0 0 40px rgba(223,33,34,0.4)",
+              redsoft: "0 0 30px rgba(223,33,34,0.15)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --pdx-red: #df2122;
+        --pdx-dark: #440000;
+        --pdx-black: #050505;
+        --pdx-card: #0a0a0a;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--pdx-black);
+        color: white;
+        overflow-x: hidden;
+        font-family: "Inter", sans-serif;
+      }
+      ::selection {
+        background: var(--pdx-red);
+        color: #fff;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--pdx-red);
+      }
+
+      /* ── NAVBAR (identical to v2) ── */
+      .navbar-v2 {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 10000;
+        transition: all 0.4s ease;
+        background: rgba(5, 5, 5, 0.97);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(223, 33, 34, 0.12);
+      }
+      .navbar-v2 .inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .nav2-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+      }
+      .nav2-logo img {
+        height: 44px;
+        width: auto;
+      }
+      .nav2-logo-text {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 1.6rem;
+        letter-spacing: 0.12em;
+        line-height: 1;
+        color: white;
+      }
+      .nav2-links {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+      .nav2-link {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+        transition: color 0.25s;
+        position: relative;
+        padding: 4px 0;
+        text-decoration: none;
+        cursor: pointer;
+        background: none;
+        border: none;
+      }
+      .nav2-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--pdx-red);
+        transition: width 0.3s;
+      }
+      .nav2-link:hover {
+        color: white;
+      }
+      .nav2-link:hover::after {
+        width: 100%;
+      }
+      .nav2-link.store-active {
+        color: white;
+      }
+      .nav2-link.store-active::after {
+        width: 100%;
+      }
+      .nav2-right {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+      .nav2-socials {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .nav2-socials a {
+        color: rgba(255, 255, 255, 0.3);
+        transition: color 0.25s;
+      }
+      .nav2-socials a:hover {
+        color: white;
+      }
+      .nav2-store {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 0.85rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        background: var(--pdx-red);
+        color: white;
+        padding: 0.5rem 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: all 0.25s;
+        border: 1px solid var(--pdx-red);
+        text-decoration: none;
+      }
+      .nav2-store:hover {
+        background: transparent;
+        color: var(--pdx-red);
+      }
+
+      /* ── MOBILE MENU ── */
+      .mobile-menu-v2 {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        width: 100vw !important;
+        height: 100vh !important;
+        background: #000 !important;
+        z-index: 9999 !important;
+        transform: translateY(-100%);
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+      .mobile-menu-v2.open {
+        transform: translateY(0) !important;
+      }
+
+      /* ── CART BUTTON ── */
+      .cart-btn {
+        position: relative;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0.45rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        background: transparent;
+        transition: all 0.25s;
+      }
+      .cart-btn:hover {
+        color: white;
+        border-color: rgba(223, 33, 34, 0.4);
+      }
+      .cart-badge {
+        position: absolute;
+        top: -7px;
+        right: -7px;
+        min-width: 18px;
+        height: 18px;
+        background: var(--pdx-red);
+        border-radius: 999px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 0.6rem;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 0 4px;
+      }
+
+      /* ── CART SIDEBAR ── */
+      .cart-sidebar {
+        position: fixed;
+        top: 0;
+        right: -480px;
+        width: 460px;
+        max-width: 100vw;
+        height: 100vh;
+        background: #080808;
+        border-left: 1px solid rgba(255, 255, 255, 0.06);
+        z-index: 20000;
+        transition: right 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        flex-direction: column;
+      }
+      .cart-sidebar.open {
+        right: 0;
+      }
+      .cart-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+        z-index: 19999;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s;
+        backdrop-filter: blur(4px);
+      }
+      .cart-overlay.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      /* ── STORE HERO ── */
+      .store-hero {
+        padding: 132px 0 72px;
+        position: relative;
+        overflow: hidden;
+        background: #000;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      }
+      .store-hero-glow {
+        position: absolute;
+        top: -80px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 800px;
+        height: 400px;
+        background: radial-gradient(
+          ellipse,
+          rgba(223, 33, 34, 0.14) 0%,
+          transparent 65%
+        );
+        pointer-events: none;
+      }
+      .store-hero-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+          );
+        background-size: 50px 50px;
+        pointer-events: none;
+        opacity: 0.6;
+      }
+      .store-hero-scanlines {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.03;
+        background: repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          #000 2px,
+          #000 4px
+        );
+      }
+
+      /* ── FILTER BAR ── */
+      .filter-bar {
+        position: sticky;
+        top: 72px;
+        z-index: 100;
+        background: rgba(5, 5, 5, 0.96);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .filter-bar-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        align-items: center;
+        gap: 0;
+        overflow-x: auto;
+      }
+      .filter-tab {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.78rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.3);
+        padding: 0.8rem 0;
+        margin-right: 2rem;
+        border-bottom: 2px solid transparent;
+        background: none;
+        border-top: none;
+        border-left: none;
+        border-right: none;
+        cursor: pointer;
+        transition: all 0.25s;
+        white-space: nowrap;
+      }
+      .filter-tab:hover {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .filter-tab.active {
+        color: white;
+        border-bottom-color: var(--pdx-red);
+      }
+
+      /* ── PRODUCT CARD ── */
+      .product-card {
+        background: linear-gradient(160deg, #0e0e0e 0%, #080808 100%);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        transition:
+          border-color 0.35s,
+          transform 0.35s,
+          box-shadow 0.35s;
+      }
+      .product-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(to right, var(--pdx-red), transparent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 5;
+      }
+      .product-card:hover {
+        border-color: rgba(223, 33, 34, 0.22);
+        transform: translateY(-6px);
+        box-shadow:
+          0 28px 60px rgba(0, 0, 0, 0.65),
+          0 0 0 1px rgba(223, 33, 34, 0.06);
+      }
+      .product-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      /* Image */
+      .product-img-area {
+        overflow: hidden;
+        position: relative;
+        background: #f8f8f8;
+      }
+      .product-img-area img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        transition: transform 0.5s ease;
+        display: block;
+      }
+      .product-card:hover .product-img-area img {
+        transform: scale(1.04);
+      }
+
+      /* Thumbnails */
+      .thumb-row {
+        display: flex;
+        gap: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        background: #050505;
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+      }
+      .thumb-btn {
+        width: 54px;
+        height: 54px;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        cursor: pointer;
+        background: #f8f8f8;
+        overflow: hidden;
+        flex-shrink: 0;
+        transition: border-color 0.25s;
+      }
+      .thumb-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      .thumb-btn:hover,
+      .thumb-btn.active {
+        border-color: var(--pdx-red);
+      }
+
+      /* Sizes */
+      .size-btn {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.4rem 0.8rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        background: transparent;
+        transition: all 0.25s;
+      }
+      .size-btn:hover:not(.oos) {
+        border-color: rgba(223, 33, 34, 0.5);
+        color: white;
+      }
+      .size-btn.active {
+        border-color: var(--pdx-red);
+        background: rgba(223, 33, 34, 0.1);
+        color: white;
+      }
+      .size-btn.oos {
+        opacity: 0.28;
+        cursor: not-allowed;
+        text-decoration: line-through;
+        pointer-events: none;
+      }
+
+      /* CTA */
+      .btn-atc {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 1rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        background: var(--pdx-red);
+        color: white;
+        padding: 0.9rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--pdx-red);
+        cursor: pointer;
+        width: 100%;
+      }
+      .btn-atc::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: white;
+        transform: translateX(-101%);
+        transition: transform 0.3s ease;
+      }
+      .btn-atc:hover::before {
+        transform: translateX(0);
+      }
+      .btn-atc:hover {
+        color: var(--pdx-red);
+      }
+      .btn-atc > * {
+        position: relative;
+        z-index: 1;
+      }
+      .btn-atc:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+
+      /* ── TOAST ── */
+      #toast {
+        position: fixed;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(80px);
+        background: #0a0a0a;
+        border: 1px solid rgba(223, 33, 34, 0.35);
+        padding: 0.7rem 1.5rem;
+        z-index: 30000;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        pointer-events: none;
+      }
+      #toast.show {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* ── REVEAL ── */
+      .reveal2 {
+        opacity: 0;
+        transform: translateY(36px);
+        transition:
+          opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal2.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(28px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(0.88);
+        }
+      }
+      .spinner {
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        flex-shrink: 0;
+      }
+
+      .section-tag {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.75rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: var(--pdx-red);
+        margin-bottom: 0.75rem;
+        display: block;
+      }
+      .grid-bg {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.02) 1px,
+            transparent 1px
+          );
+        background-size: 50px 50px;
+      }
+
+      /* Responsive grid */
+      @media (max-width: 1024px) {
+        .products-grid {
+          grid-template-columns: repeat(2, 1fr) !important;
+        }
+      }
+      @media (max-width: 640px) {
+        .products-grid {
+          grid-template-columns: 1fr !important;
+        }
+        .cart-sidebar {
+          width: 100vw;
+        }
+        .nav2-links,
+        .nav2-socials {
+          display: none;
+        }
+        #checkout-modal {
+          width: 100vw !important;
+          max-width: 100vw !important;
+          max-height: 100vh !important;
+          top: 0 !important;
+          left: 0 !important;
+          transform: none !important;
+          border: none !important;
+        }
+        #checkout-modal[style*="opacity: 1"],
+        #checkout-modal[style*="opacity:1"] {
+          transform: none !important;
+        }
+        #checkout-modal div[style*="grid-template-columns: 1fr 1fr"] {
+          grid-template-columns: 1fr !important;
+        }
+      }
+
+      /* ── CHECKOUT MODAL INPUTS ── */
+      #checkout-modal input:focus,
+      #checkout-modal textarea:focus {
+        border-color: rgba(223, 33, 34, 0.5) !important;
+        outline: none;
+      }
+      #checkout-modal input::placeholder,
+      #checkout-modal textarea::placeholder {
+        color: rgba(255, 255, 255, 0.15);
+      }
+      #checkout-modal::-webkit-scrollbar {
+        width: 4px;
+      }
+      #checkout-modal::-webkit-scrollbar-track {
+        background: #080808;
+      }
+      #checkout-modal::-webkit-scrollbar-thumb {
+        background: var(--pdx-red);
+      }
+
+      /* ── SIZE GUIDE TOOLTIP ── */
+      .size-guide-btn {
+        font-family: "Inter", sans-serif;
+        font-size: 0.68rem;
+        color: rgba(255, 255, 255, 0.25);
+        text-decoration: underline;
+        text-decoration-style: dotted;
+        text-underline-offset: 3px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 0;
+        transition: color 0.25s;
+      }
+      .size-guide-btn:hover {
+        color: var(--pdx-red);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ═══════════════════════ NAVBAR -->
+    <nav class="navbar-v2" id="navbar">
+      <div class="inner">
+        <a href="index.html" class="nav2-logo">
+          <img
+            src="assets/paradox-logo.png"
+            alt="PDX"
+            onerror="this.style.display = 'none'"
+          />
+          <div class="nav2-logo-text">
+            PDX<span style="color: var(--pdx-red)">.</span>
+          </div>
+          <div
+            style="
+              width: 1px;
+              height: 20px;
+              background: rgba(255, 255, 255, 0.1);
+              margin: 0 0.15rem;
+            "
+          ></div>
+          <div
+            style="
+              font-family: &quot;Barlow Condensed&quot;, sans-serif;
+              font-weight: 700;
+              font-size: 0.65rem;
+              letter-spacing: 0.22em;
+              text-transform: uppercase;
+              color: rgba(255, 255, 255, 0.35);
+              line-height: 1;
+            "
+          >
+            ParadoX Gaming
+          </div>
+        </a>
+
+        <div class="nav2-links">
+          <a href="index.html" class="nav2-link">Home</a>
+          <a href="index.html#about" class="nav2-link">About</a>
+          <a href="index.html#achievements" class="nav2-link">Titles</a>
+          <a href="index.html#roster" class="nav2-link">Roster</a>
+          <a href="index.html#timeline" class="nav2-link">Journey</a>
+        </div>
+
+        <div class="nav2-right">
+          <div class="nav2-socials hidden lg:flex">
+            <a
+              href="https://twitter.com/PARADOX1AF"
+              target="_blank"
+              rel="noopener"
+              aria-label="X"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com/PARADOXGAMING_AF"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+              style="margin-left: 0.75rem"
+            >
+              <svg
+                class="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a
+              href="https://www.tiktok.com/@paradox_af"
+              target="_blank"
+              rel="noopener"
+              aria-label="TikTok"
+              style="margin-left: 0.75rem"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.77 1.52V6.75a4.85 4.85 0 01-1-.06z"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <button
+            class="cart-btn"
+            id="cart-open-btn"
+            onclick="openCart()"
+            aria-label="Open cart"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 01-8 0" />
+            </svg>
+            <span>Cart</span>
+            <span id="cart-badge" class="cart-badge">0</span>
+          </button>
+
+          <button
+            id="mobile-menu-btn2"
+            class="md:hidden text-white"
+            style="
+              position: relative;
+              z-index: 10000;
+              background: none;
+              border: none;
+              cursor: pointer;
+            "
+            aria-label="Menu"
+          >
+            <svg
+              id="menu-icon2"
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu-v2" class="mobile-menu-v2">
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          margin-bottom: 2rem;
+        "
+      >
+        <img
+          src="assets/paradox-logo.png"
+          alt="PDX"
+          style="height: 36px; width: auto"
+          onerror="this.style.display = 'none'"
+        />
+        <span
+          style="
+            font-family: &quot;Barlow Condensed&quot;, sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 0.12em;
+          "
+          >PDX<span style="color: var(--pdx-red)">.</span></span
+        >
+      </div>
+      <a
+        href="index.html"
+        style="
+          font-family: &quot;Barlow Condensed&quot;, sans-serif;
+          font-weight: 800;
+          font-size: 2.5rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: white;
+          text-decoration: none;
+        "
+        onmouseover="this.style.color = 'var(--pdx-red)'"
+        onmouseout="this.style.color = 'white'"
+        >Home</a
+      >
+      <a
+        href="index.html#about"
+        onclick="closeMobileMenu2()"
+        style="
+          font-family: &quot;Barlow Condensed&quot;, sans-serif;
+          font-weight: 800;
+          font-size: 2.5rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: white;
+          text-decoration: none;
+        "
+        onmouseover="this.style.color = 'var(--pdx-red)'"
+        onmouseout="this.style.color = 'white'"
+        >About</a
+      >
+      <a
+        href="index.html#roster"
+        onclick="closeMobileMenu2()"
+        style="
+          font-family: &quot;Barlow Condensed&quot;, sans-serif;
+          font-weight: 800;
+          font-size: 2.5rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: white;
+          text-decoration: none;
+        "
+        onmouseover="this.style.color = 'var(--pdx-red)'"
+        onmouseout="this.style.color = 'white'"
+        >Roster</a
+      >
+      <a
+        href="index.html#timeline"
+        onclick="closeMobileMenu2()"
+        style="
+          font-family: &quot;Barlow Condensed&quot;, sans-serif;
+          font-weight: 800;
+          font-size: 2.5rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: white;
+          text-decoration: none;
+        "
+        onmouseover="this.style.color = 'var(--pdx-red)'"
+        onmouseout="this.style.color = 'white'"
+        >Journey</a
+      >
+      <div style="display: flex; gap: 1.5rem; margin-top: 0.5rem">
+        <a
+          href="https://twitter.com/PARADOX1AF"
+          target="_blank"
+          style="color: rgba(255, 255, 255, 0.4)"
+          ><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+            /></svg
+        ></a>
+        <a
+          href="https://www.instagram.com/PARADOXGAMING_AF"
+          target="_blank"
+          style="color: rgba(255, 255, 255, 0.4)"
+          ><svg
+            class="w-5 h-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <circle cx="12" cy="12" r="4" /></svg
+        ></a>
+        <a
+          href="https://www.tiktok.com/@paradox_af"
+          target="_blank"
+          style="color: rgba(255, 255, 255, 0.4)"
+          ><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.77 1.52V6.75a4.85 4.85 0 01-1-.06z"
+            /></svg
+        ></a>
+      </div>
+      <a
+        href="store.html"
+        onclick="closeMobileMenu2()"
+        style="
+          margin-top: 1rem;
+          padding: 0.85rem 3rem;
+          background: var(--pdx-red);
+          font-family: &quot;Barlow Condensed&quot;, sans-serif;
+          font-weight: 800;
+          font-size: 1rem;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          color: white;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          text-decoration: none;
+        "
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          viewBox="0 0 24 24"
+        >
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" /></svg
+        >STORE
+      </a>
+    </div>
+
+    <!-- ═══════════════════════ CART OVERLAY -->
+    <div id="cart-overlay" class="cart-overlay" onclick="closeCart()"></div>
+
+    <!-- ═══════════════════════ CART SIDEBAR -->
+    <div id="cart-sidebar" class="cart-sidebar">
+      <!-- Header -->
+      <div
+        style="
+          padding: 1.5rem 1.75rem;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-shrink: 0;
+        "
+      >
+        <div>
+          <h2
+            style="
+              font-family: &quot;Barlow Condensed&quot;, sans-serif;
+              font-weight: 900;
+              font-size: 1.6rem;
+              letter-spacing: 0.1em;
+              text-transform: uppercase;
+              line-height: 1;
+            "
+          >
+            Your Cart
+          </h2>
+          <p
+            style="
+              font-family: &quot;Inter&quot;, sans-serif;
+              font-size: 0.7rem;
+              color: rgba(255, 255, 255, 0.25);
+              margin-top: 3px;
+              letter-spacing: 0.06em;
+            "
+          >
+            Official ParadoX Merchandise
+          </p>
+        </div>
+        <button
+          onclick="closeCart()"
+          style="
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.4);
+            transition: all 0.25s;
+          "
+          onmouseover="
+            this.style.borderColor = 'rgba(223,33,34,.4)';
+            this.style.color = 'white';
+          "
+          onmouseout="
+            this.style.borderColor = 'rgba(255,255,255,.08)';
+            this.style.color = 'rgba(255,255,255,.4)';
+          "
+        >
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <!-- Items -->
+      <div
+        id="cart-items-wrap"
+        style="flex: 1; overflow-y: auto; padding: 1.5rem 1.75rem"
+      ></div>
+      <!-- Footer -->
+      <div
+        id="cart-footer"
+        style="
+          display: none;
+          padding: 1.25rem 1.75rem;
+          border-top: 1px solid rgba(255, 255, 255, 0.06);
+          flex-shrink: 0;
+        "
+      >
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.3rem;
+          "
+        >
+          <span
+            style="
+              font-family: &quot;Barlow Condensed&quot;, sans-serif;
+              font-weight: 600;
+              font-size: 0.75rem;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              color: rgba(255, 255, 255, 0.35);
+            "
+            >Subtotal</span
+          >
+          <span
+            id="cart-total"
+            style="
+              font-family: &quot;Barlow Condensed&quot;, sans-serif;
+              font-weight: 900;
+              font-size: 1.8rem;
+              letter-spacing: 0.02em;
+            "
+            >$0.00</span
+          >
+        </div>
+        <p
+          style="
+            font-family: &quot;Inter&quot;, sans-serif;
+            font-size: 0.68rem;
+            color: rgba(255, 255, 255, 0.2);
+            margin-bottom: 1.25rem;
+          "
+        >
+          Shipping + taxes calculated at checkout.
+        </p>
+        <button
+          id="checkout-btn"
+          onclick="handleCheckout()"
+          class="btn-atc"
+          style="margin-bottom: 0.6rem"
+        >
+          <span>Checkout</span>
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            viewBox="0 0 24 24"
+          >
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+        <button
+          onclick="closeCart()"
+          style="
+            width: 100%;
+            padding: 0.65rem;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            font-family: &quot;Barlow Condensed&quot;, sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.25s;
+          "
+          onmouseover="
+            this.style.borderColor = 'rgba(255,255,255,.18)';
+            this.style.color = 'rgba(255,255,255,.7)';
+          "
+          onmouseout="
+            this.style.borderColor = 'rgba(255,255,255,.07)';
+            this.style.color = 'rgba(255,255,255,.3)';
+          "
+        >
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════ STORE HERO -->
+    <section class="store-hero">
+      <div class="store-hero-glow"></div>
+      <div class="store-hero-grid"></div>
+      <div class="store-hero-scanlines"></div>
+      <div
+        style="
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 0 2rem;
+          position: relative;
+          z-index: 1;
+        "
+      >
+        <div style="animation: fadeUp 0.8s 0.1s both">
+          <span class="section-tag">/// Official ParadoX Merchandise</span>
+          <h1
+            style="
+              font-family: &quot;Barlow Condensed&quot;, sans-serif;
+              font-weight: 900;
+              font-size: clamp(4.5rem, 10vw, 9rem);
+              text-transform: uppercase;
+              line-height: 0.85;
+              letter-spacing: -0.02em;
+              margin-bottom: 1.25rem;
+            "
+          >
+            PDX<br /><span style="color: rgba(255, 255, 255, 0.18)"
+              >Store.</span
+            >
+          </h1>
+          <p
+            style="
+              font-family: &quot;Inter&quot;, sans-serif;
+              font-size: 0.9rem;
+              color: rgba(255, 255, 255, 0.3);
+              max-width: 420px;
+              line-height: 1.75;
+            "
+          >
+            Rep the org. Limited drops, pro-quality gear built for those who
+            compete at the highest level.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ FILTER BAR -->
+    <div class="filter-bar">
+      <div class="filter-bar-inner">
+        <button
+          class="filter-tab active"
+          data-filter="all"
+          onclick="filterProducts('all')"
+        >
+          All Products
+        </button>
+        <button
+          class="filter-tab"
+          data-filter="jersey"
+          onclick="filterProducts('jersey')"
+        >
+          Jerseys
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════ PRODUCTS -->
+    <!-- Shipping Banner -->
+    <div
+      style="
+        background: rgba(223, 33, 34, 0.06);
+        border-bottom: 1px solid rgba(223, 33, 34, 0.1);
+        padding: 0.7rem 0;
+      "
+    >
+      <div
+        style="
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 0 2rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 2.5rem;
+          flex-wrap: wrap;
+        "
+      >
+        <div style="display: flex; align-items: center; gap: 0.5rem">
+          <svg
+            style="width: 14px; height: 14px; color: var(--pdx-red)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <span
+            style="
+              font-family: &quot;Barlow Condensed&quot;, sans-serif;
+              font-weight: 700;
+              font-size: 0.72rem;
+              letter-spacing: 0.18em;
+              text-transform: uppercase;
+              color: rgba(255, 255, 255, 0.4);
+            "
+            >Secure Payment</span
+          >
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem">
+          <svg
+            style="width: 14px; height: 14px; color: var(--pdx-red)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span
+            style="
+              font-family: &quot;Barlow Condensed&quot;, sans-serif;
+              font-weight: 700;
+              font-size: 0.72rem;
+              letter-spacing: 0.18em;
+              text-transform: uppercase;
+              color: rgba(255, 255, 255, 0.4);
+            "
+            >Worldwide Shipping</span
+          >
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem">
+          <svg
+            style="width: 14px; height: 14px; color: var(--pdx-red)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"
+            />
+          </svg>
+          <span
+            style="
+              font-family: &quot;Barlow Condensed&quot;, sans-serif;
+              font-weight: 700;
+              font-size: 0.72rem;
+              letter-spacing: 0.18em;
+              text-transform: uppercase;
+              color: rgba(255, 255, 255, 0.4);
+            "
+            >Official Merch</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <section class="py-20 grid-bg" style="background: var(--pdx-black)">
+      <div style="max-width: 1280px; margin: 0 auto; padding: 0 2rem">
+        <div
+          id="products-grid"
+          class="products-grid"
+          style="
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+          "
+        ></div>
+        <p
+          id="no-products"
+          style="
+            display: none;
+            text-align: center;
+            padding: 5rem 0;
+            font-family: &quot;Barlow Condensed&quot;, sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.15);
+          "
+        >
+          No products found.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ FOOTER -->
+    <footer
+      style="
+        background: #000;
+        border-top: 1px solid rgba(223, 33, 34, 0.12);
+        padding: 2.5rem 0;
+      "
+    >
+      <div
+        style="
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 0 2rem;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+        "
+      >
+        <a
+          href="index.html"
+          style="
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            opacity: 0.45;
+            transition: opacity 0.25s;
+            text-decoration: none;
+          "
+          onmouseover="this.style.opacity = '1'"
+          onmouseout="this.style.opacity = '.45'"
+        >
+          <img
+            src="assets/paradox-logo.png"
+            alt="PDX"
+            style="height: 26px; width: auto"
+            onerror="this.style.display = 'none'"
+          />
+          <span
+            style="
+              font-family: &quot;Barlow Condensed&quot;, sans-serif;
+              font-weight: 800;
+              font-size: 1.15rem;
+              letter-spacing: 0.15em;
+              color: white;
+            "
+            >PDX<span style="color: var(--pdx-red)">.</span></span
+          >
+        </a>
+        <p
+          style="
+            font-family: &quot;Inter&quot;, sans-serif;
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.18);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+          "
+        >
+          © <span id="yr"></span> ParadoX Gaming. All rights reserved.
+        </p>
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.18);
+          "
+        >
+          <svg
+            class="w-3 h-3"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0110 0v4" />
+          </svg>
+          <span
+            style="
+              font-family: &quot;Barlow Condensed&quot;, sans-serif;
+              font-size: 0.68rem;
+              letter-spacing: 0.22em;
+              text-transform: uppercase;
+            "
+            >Secure Checkout</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- ═══════════════════════ CHECKOUT MODAL -->
+    <div
+      id="checkout-overlay"
+      style="
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 25000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s;
+        backdrop-filter: blur(6px);
+      "
+      onclick="closeCheckout()"
+    ></div>
+    <div
+      id="checkout-modal"
+      style="
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.95);
+        z-index: 25001;
+        width: 560px;
+        max-width: 94vw;
+        max-height: 90vh;
+        overflow-y: auto;
+        background: #0a0a0a;
+        border: 1px solid rgba(223, 33, 34, 0.25);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      "
+    >
+      <!-- Modal Header -->
+      <div
+        style="
+          padding: 1.75rem 2rem 1.25rem;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        "
+      >
+        <div>
+          <h2
+            style="
+              font-family: &quot;Barlow Condensed&quot;, sans-serif;
+              font-weight: 900;
+              font-size: 1.8rem;
+              letter-spacing: 0.1em;
+              text-transform: uppercase;
+              line-height: 1;
+            "
+          >
+            Checkout
+          </h2>
+          <p
+            style="
+              font-family: &quot;Inter&quot;, sans-serif;
+              font-size: 0.7rem;
+              color: rgba(255, 255, 255, 0.25);
+              margin-top: 4px;
+              letter-spacing: 0.06em;
+            "
+          >
+            Secure payment powered by Paystack
+          </p>
+        </div>
+        <button
+          onclick="closeCheckout()"
+          style="
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.4);
+            transition: all 0.25s;
+          "
+          onmouseover="
+            this.style.borderColor = 'rgba(223,33,34,.4)';
+            this.style.color = 'white';
+          "
+          onmouseout="
+            this.style.borderColor = 'rgba(255,255,255,.08)';
+            this.style.color = 'rgba(255,255,255,.4)';
+          "
+        >
+          <svg
+            style="width: 16px; height: 16px"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Order Summary -->
+      <div
+        id="checkout-summary"
+        style="
+          padding: 1.25rem 2rem;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+          background: rgba(255, 255, 255, 0.015);
+        "
+      ></div>
+
+      <!-- Shipping Region Selector -->
+      <div
+        style="
+          padding: 1.25rem 2rem;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        "
+      >
+        <p
+          style="
+            font-family: &quot;Barlow Condensed&quot;, sans-serif;
+            font-weight: 700;
+            font-size: 0.7rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--pdx-red);
+            margin-bottom: 1rem;
+          "
+        >
+          /// Shipping Region
+        </p>
+        <div
+          id="region-options"
+          style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem"
+        ></div>
+        <div
+          id="shipping-detail"
+          style="
+            margin-top: 0.85rem;
+            padding: 0.7rem 1rem;
+            background: rgba(223, 33, 34, 0.04);
+            border: 1px solid rgba(223, 33, 34, 0.1);
+            display: none;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <span
+              style="
+                font-family: &quot;Inter&quot;, sans-serif;
+                font-size: 0.78rem;
+                color: rgba(255, 255, 255, 0.5);
+              "
+              >Shipping fee</span
+            >
+            <span
+              id="shipping-fee-display"
+              style="
+                font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                font-weight: 800;
+                font-size: 1rem;
+              "
+            ></span>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: baseline;
+              margin-top: 0.4rem;
+              padding-top: 0.4rem;
+              border-top: 1px solid rgba(255, 255, 255, 0.04);
+            "
+          >
+            <span
+              style="
+                font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                font-weight: 700;
+                font-size: 0.72rem;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.35);
+              "
+              >Order Total</span
+            >
+            <span
+              id="order-total-display"
+              style="
+                font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                font-weight: 900;
+                font-size: 1.5rem;
+                color: white;
+              "
+            ></span>
+          </div>
+          <p
+            id="shipping-eta"
+            style="
+              font-family: &quot;Inter&quot;, sans-serif;
+              font-size: 0.68rem;
+              color: rgba(255, 255, 255, 0.2);
+              margin-top: 0.4rem;
+            "
+          ></p>
+        </div>
+      </div>
+
+      <!-- Customer Form -->
+      <div style="padding: 1.75rem 2rem">
+        <p
+          style="
+            font-family: &quot;Barlow Condensed&quot;, sans-serif;
+            font-weight: 700;
+            font-size: 0.7rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--pdx-red);
+            margin-bottom: 1.25rem;
+          "
+        >
+          /// Your Details
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 1rem">
+          <div>
+            <label
+              style="
+                font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                font-weight: 700;
+                font-size: 0.68rem;
+                letter-spacing: 0.22em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.35);
+                display: block;
+                margin-bottom: 0.4rem;
+              "
+              >Full Name *</label
+            >
+            <input
+              id="co-name"
+              type="text"
+              placeholder="Your full name"
+              style="
+                width: 100%;
+                padding: 0.7rem 1rem;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                color: white;
+                font-family: &quot;Inter&quot;, sans-serif;
+                font-size: 0.85rem;
+                outline: none;
+                transition: border-color 0.25s;
+              "
+              onfocus="this.style.borderColor = 'rgba(223,33,34,.5)'"
+              onblur="this.style.borderColor = 'rgba(255,255,255,.08)'"
+            />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem">
+            <div>
+              <label
+                style="
+                  font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                  font-weight: 700;
+                  font-size: 0.68rem;
+                  letter-spacing: 0.22em;
+                  text-transform: uppercase;
+                  color: rgba(255, 255, 255, 0.35);
+                  display: block;
+                  margin-bottom: 0.4rem;
+                "
+                >Email *</label
+              >
+              <input
+                id="co-email"
+                type="email"
+                placeholder="email@example.com"
+                style="
+                  width: 100%;
+                  padding: 0.7rem 1rem;
+                  background: rgba(255, 255, 255, 0.04);
+                  border: 1px solid rgba(255, 255, 255, 0.08);
+                  color: white;
+                  font-family: &quot;Inter&quot;, sans-serif;
+                  font-size: 0.85rem;
+                  outline: none;
+                  transition: border-color 0.25s;
+                "
+                onfocus="this.style.borderColor = 'rgba(223,33,34,.5)'"
+                onblur="this.style.borderColor = 'rgba(255,255,255,.08)'"
+              />
+            </div>
+            <div>
+              <label
+                style="
+                  font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                  font-weight: 700;
+                  font-size: 0.68rem;
+                  letter-spacing: 0.22em;
+                  text-transform: uppercase;
+                  color: rgba(255, 255, 255, 0.35);
+                  display: block;
+                  margin-bottom: 0.4rem;
+                "
+                >Phone / WhatsApp *</label
+              >
+              <input
+                id="co-phone"
+                type="tel"
+                placeholder="+27 XX XXX XXXX"
+                style="
+                  width: 100%;
+                  padding: 0.7rem 1rem;
+                  background: rgba(255, 255, 255, 0.04);
+                  border: 1px solid rgba(255, 255, 255, 0.08);
+                  color: white;
+                  font-family: &quot;Inter&quot;, sans-serif;
+                  font-size: 0.85rem;
+                  outline: none;
+                  transition: border-color 0.25s;
+                "
+                onfocus="this.style.borderColor = 'rgba(223,33,34,.5)'"
+                onblur="this.style.borderColor = 'rgba(255,255,255,.08)'"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              style="
+                font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                font-weight: 700;
+                font-size: 0.68rem;
+                letter-spacing: 0.22em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.35);
+                display: block;
+                margin-bottom: 0.4rem;
+              "
+              >Full Shipping Address *</label
+            >
+            <textarea
+              id="co-address"
+              rows="2"
+              placeholder="Street address, city, state/province, postal code, country"
+              style="
+                width: 100%;
+                padding: 0.7rem 1rem;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                color: white;
+                font-family: &quot;Inter&quot;, sans-serif;
+                font-size: 0.85rem;
+                outline: none;
+                transition: border-color 0.25s;
+                resize: vertical;
+              "
+              onfocus="this.style.borderColor = 'rgba(223,33,34,.5)'"
+              onblur="this.style.borderColor = 'rgba(255,255,255,.08)'"
+            ></textarea>
+          </div>
+
+          <div>
+            <label
+              style="
+                font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                font-weight: 700;
+                font-size: 0.68rem;
+                letter-spacing: 0.22em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.35);
+                display: block;
+                margin-bottom: 0.4rem;
+              "
+              >Custom Name on Jersey (optional)</label
+            >
+            <input
+              id="co-custom"
+              type="text"
+              placeholder="Gamertag or name for back of jersey"
+              style="
+                width: 100%;
+                padding: 0.7rem 1rem;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                color: white;
+                font-family: &quot;Inter&quot;, sans-serif;
+                font-size: 0.85rem;
+                outline: none;
+                transition: border-color 0.25s;
+              "
+              onfocus="this.style.borderColor = 'rgba(223,33,34,.5)'"
+              onblur="this.style.borderColor = 'rgba(255,255,255,.08)'"
+            />
+          </div>
+
+          <p
+            id="co-error"
+            style="
+              display: none;
+              font-family: &quot;Barlow Condensed&quot;, sans-serif;
+              font-size: 0.78rem;
+              letter-spacing: 0.1em;
+              color: var(--pdx-red);
+            "
+          >
+            Please fill in all required fields and select a shipping region.
+          </p>
+
+          <!-- Pay Button -->
+          <button
+            id="pay-btn"
+            onclick="payWithPaystack()"
+            class="btn-atc"
+            style="margin-top: 0.5rem; font-size: 0.95rem; padding: 1rem 2rem"
+          >
+            <svg
+              style="width: 18px; height: 18px; flex-shrink: 0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0110 0v4" />
+            </svg>
+            <span>Pay Now — Secure Checkout</span>
+          </button>
+
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 1.5rem;
+              margin-top: 0.5rem;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 0.35rem;
+                color: rgba(255, 255, 255, 0.15);
+              "
+            >
+              <svg
+                style="width: 12px; height: 12px"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span
+                style="
+                  font-family: &quot;Inter&quot;, sans-serif;
+                  font-size: 0.62rem;
+                  letter-spacing: 0.06em;
+                "
+                >SSL Encrypted</span
+              >
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 0.35rem;
+                color: rgba(255, 255, 255, 0.15);
+              "
+            >
+              <svg
+                style="width: 12px; height: 12px"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <rect x="1" y="4" width="22" height="16" rx="2" />
+                <line x1="1" y1="10" x2="23" y2="10" />
+              </svg>
+              <span
+                style="
+                  font-family: &quot;Inter&quot;, sans-serif;
+                  font-size: 0.62rem;
+                  letter-spacing: 0.06em;
+                "
+                >Cards · Mobile Money · Bank</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════ TOAST -->
+    <div id="toast">
+      <span
+        style="
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #22c55e;
+          flex-shrink: 0;
+          animation: pulse 2s infinite;
+        "
+      ></span>
+      <span
+        id="toast-msg"
+        style="
+          font-family: &quot;Barlow Condensed&quot;, sans-serif;
+          font-weight: 700;
+          font-size: 0.82rem;
+          letter-spacing: 0.15em;
+          text-transform: uppercase;
+        "
+      ></span>
+    </div>
+
+    <script>
+      // ─── PRODUCTS ────────────────────────────────────────────────────
+      const PRODUCTS = [
+        {
+          id: "pdx-jersey-2026",
+          name: "PDX Pro Jersey 2026",
+          subtitle: "Official Team Jersey",
+          tag: "2026 EDITION",
+          category: "jersey",
+          price: 35,
+          images: [
+            "assets/jersey_3.jpg",
+            "assets/jersey.jpg",
+            "assets/jersey_2.jpg",
+          ],
+          sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+          oos: [],
+          features: [
+            "Pro-grade esports fabric",
+            "Embroidered PDX logo",
+            "Official 2026 season design",
+            "Available worldwide",
+          ],
+        },
+      ];
+
+      // ─── CART STATE ──────────────────────────────────────────────────
+      let cart = JSON.parse(localStorage.getItem("pdx_v2_cart") || "[]");
+      const selectedSizes = {};
+
+      function saveCart() {
+        localStorage.setItem("pdx_v2_cart", JSON.stringify(cart));
+      }
+
+      function addItem(productId) {
+        const p = PRODUCTS.find((x) => x.id === productId);
+        const sz = selectedSizes[productId];
+        if (!sz) {
+          flashSizeErr(productId);
+          return;
+        }
+        if (p.oos.includes(sz)) {
+          showToast("That size is sold out");
+          return;
+        }
+        const ex = cart.find((i) => i.id === productId && i.size === sz);
+        if (ex) ex.qty++;
+        else
+          cart.push({
+            id: productId,
+            name: p.name,
+            subtitle: p.subtitle,
+            size: sz,
+            price: p.price,
+            qty: 1,
+          });
+        saveCart();
+        updateCartUI();
+        showToast(`${p.name} (${sz}) added to cart`);
+      }
+
+      function removeItem(id, size) {
+        cart = cart.filter((i) => !(i.id === id && i.size === size));
+        saveCart();
+        updateCartUI();
+      }
+
+      function changeQty(id, size, d) {
+        const it = cart.find((i) => i.id === id && i.size === size);
+        if (!it) return;
+        it.qty += d;
+        if (it.qty <= 0) removeItem(id, size);
+        else {
+          saveCart();
+          updateCartUI();
+        }
+      }
+
+      function flashSizeErr(productId) {
+        const el = document.getElementById(`serr-${productId}`);
+        if (!el) return;
+        el.style.display = "block";
+        clearTimeout(el._t);
+        el._t = setTimeout(() => {
+          if (el) el.style.display = "none";
+        }, 2500);
+      }
+
+      // ─── CART UI ─────────────────────────────────────────────────────
+      function updateCartUI() {
+        const count = cart.reduce((s, i) => s + i.qty, 0);
+        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+        // Badge
+        const badge = document.getElementById("cart-badge");
+        if (count > 0) {
+          badge.textContent = count;
+          badge.style.display = "flex";
+        } else {
+          badge.style.display = "none";
+        }
+
+        // Total
+        document.getElementById("cart-total").textContent =
+          `$${total.toFixed(2)}`;
+
+        const wrap = document.getElementById("cart-items-wrap");
+        const footer = document.getElementById("cart-footer");
+
+        if (cart.length === 0) {
+          footer.style.display = "none";
+          wrap.innerHTML = `
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:260px;text-align:center;gap:.75rem;">
+              <svg style="width:40px;height:40px;color:rgba(255,255,255,.1);" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+              <p style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.18);">Your cart is empty</p>
+              <p style="font-family:'Inter',sans-serif;font-size:.72rem;color:rgba(255,255,255,.15);">Add some PDX gear to get started.</p>
+            </div>`;
+          return;
+        }
+
+        footer.style.display = "block";
+        wrap.innerHTML = cart
+          .map(
+            (item) => `
+          <div style="display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.04);">
+            <div style="width:66px;height:66px;background:#f5f5f5;flex-shrink:0;overflow:hidden;">
+              <img src="assets/jersey.jpg" style="width:100%;height:100%;object-fit:contain;" onerror="this.style.background='#111'" />
+            </div>
+            <div style="flex:1;min-width:0;">
+              <p style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.name}</p>
+              <p style="font-family:'Inter',sans-serif;font-size:.68rem;color:rgba(255,255,255,.28);margin-top:2px;">${item.subtitle} · Size ${item.size}</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:.65rem;">
+                <div style="display:flex;align-items:center;gap:.4rem;">
+                  <button onclick="changeQty('${item.id}','${item.size}',-1)" style="width:22px;height:22px;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.5);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(223,33,34,.5)'" onmouseout="this.style.borderColor='rgba(255,255,255,.1)'">−</button>
+                  <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.9rem;width:18px;text-align:center;">${item.qty}</span>
+                  <button onclick="changeQty('${item.id}','${item.size}',1)" style="width:22px;height:22px;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.5);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(223,33,34,.5)'" onmouseout="this.style.borderColor='rgba(255,255,255,.1)'">+</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:.65rem;">
+                  <span style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.1rem;">$${(item.price * item.qty).toFixed(2)}</span>
+                  <button onclick="removeItem('${item.id}','${item.size}')" style="background:none;border:none;cursor:pointer;color:rgba(255,255,255,.2);transition:color .2s;" onmouseover="this.style.color='var(--pdx-red)'" onmouseout="this.style.color='rgba(255,255,255,.2)'">
+                    <svg style="width:13px;height:13px;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>`,
+          )
+          .join("");
+      }
+
+      // ─── CHECKOUT — PAYSTACK + REGIONAL SHIPPING ──────────────────
+      // *** CONFIGURE THESE ***
+      const PAYSTACK_PUBLIC_KEY =
+        "pk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"; // Replace with your Paystack public key
+      const PDX_WHATSAPP = "5511999999999"; // Fallback WhatsApp number
+
+      // Shipping regions (prices in USD — Paystack handles conversion)
+      const SHIPPING_REGIONS = [
+        {
+          id: "africa-local",
+          label: "🌍 Africa (Local)",
+          fee: 15,
+          eta: "5–10 business days",
+          icon: "🏠",
+        },
+        {
+          id: "africa-other",
+          label: "🌍 Africa (Other)",
+          fee: 25,
+          eta: "7–14 business days",
+          icon: "✈️",
+        },
+        {
+          id: "europe",
+          label: "🇪🇺 Europe",
+          fee: 40,
+          eta: "10–18 business days",
+          icon: "✈️",
+        },
+        {
+          id: "americas",
+          label: "🌎 Americas",
+          fee: 45,
+          eta: "12–20 business days",
+          icon: "✈️",
+        },
+        {
+          id: "asia-oceania",
+          label: "🌏 Asia & Oceania",
+          fee: 50,
+          eta: "14–21 business days",
+          icon: "✈️",
+        },
+        {
+          id: "middle-east",
+          label: "🕌 Middle East",
+          fee: 35,
+          eta: "10–16 business days",
+          icon: "✈️",
+        },
+      ];
+
+      let selectedRegion = null;
+
+      function renderRegionOptions() {
+        const container = document.getElementById("region-options");
+        container.innerHTML = SHIPPING_REGIONS.map(
+          (r) => `
+          <button onclick="selectRegion('${r.id}')" id="region-${r.id}" 
+            style="padding:.7rem .85rem;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:.6rem;text-align:left;"
+            onmouseover="if(!this.classList.contains('region-active')){this.style.borderColor='rgba(223,33,34,.3)';}"
+            onmouseout="if(!this.classList.contains('region-active')){this.style.borderColor='rgba(255,255,255,.08)';this.style.background='rgba(255,255,255,.02)'}">
+            <span style="font-size:1.1rem;">${r.icon}</span>
+            <div>
+              <p style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);line-height:1.2;">${r.label}</p>
+              <p style="font-family:'Inter',sans-serif;font-size:.65rem;color:rgba(255,255,255,.25);margin-top:2px;">+$${r.fee} shipping</p>
+            </div>
+          </button>
+        `,
+        ).join("");
+      }
+
+      function selectRegion(regionId) {
+        selectedRegion = SHIPPING_REGIONS.find((r) => r.id === regionId);
+        // Reset all region buttons
+        SHIPPING_REGIONS.forEach((r) => {
+          const btn = document.getElementById(`region-${r.id}`);
+          btn.classList.remove("region-active");
+          btn.style.borderColor = "rgba(255,255,255,.08)";
+          btn.style.background = "rgba(255,255,255,.02)";
+        });
+        // Highlight selected
+        const activeBtn = document.getElementById(`region-${regionId}`);
+        activeBtn.classList.add("region-active");
+        activeBtn.style.borderColor = "var(--pdx-red)";
+        activeBtn.style.background = "rgba(223,33,34,.08)";
+
+        // Update shipping detail
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const total = subtotal + selectedRegion.fee;
+        document.getElementById("shipping-detail").style.display = "block";
+        document.getElementById("shipping-fee-display").textContent =
+          `+$${selectedRegion.fee.toFixed(2)}`;
+        document.getElementById("order-total-display").textContent =
+          `$${total.toFixed(2)}`;
+        document.getElementById("shipping-eta").textContent =
+          `Estimated delivery: ${selectedRegion.eta}`;
+        // Update pay button
+        document.getElementById("pay-btn").querySelector("span").textContent =
+          `Pay $${total.toFixed(2)} — Secure Checkout`;
+      }
+
+      function openCheckout() {
+        if (!cart.length) return;
+        closeCart();
+        selectedRegion = null;
+
+        // Build order summary
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        document.getElementById("checkout-summary").innerHTML = `
+          <p style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.75rem;">Order Summary</p>
+          ${cart
+            .map(
+              (i) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;">
+              <span style="font-family:'Inter',sans-serif;font-size:.82rem;color:rgba(255,255,255,.6);">${i.name} (${i.size}) × ${i.qty}</span>
+              <span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.95rem;">$${(i.price * i.qty).toFixed(2)}</span>
+            </div>
+          `,
+            )
+            .join("")}
+          <div style="border-top:1px solid rgba(255,255,255,.06);margin-top:.65rem;padding-top:.65rem;display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);">Subtotal</span>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.4rem;">$${subtotal.toFixed(2)}</span>
+          </div>
+          <p style="font-family:'Inter',sans-serif;font-size:.65rem;color:rgba(255,255,255,.15);margin-top:.3rem;">+ shipping (select region below)</p>
+        `;
+
+        // Render region options
+        renderRegionOptions();
+        document.getElementById("shipping-detail").style.display = "none";
+        document.getElementById("pay-btn").querySelector("span").textContent =
+          "Select a region to continue";
+
+        // Show modal
+        const overlay = document.getElementById("checkout-overlay");
+        const modal = document.getElementById("checkout-modal");
+        overlay.style.opacity = "1";
+        overlay.style.pointerEvents = "all";
+        modal.style.opacity = "1";
+        modal.style.pointerEvents = "all";
+        const isMobile = window.innerWidth <= 640;
+        modal.style.transform = isMobile
+          ? "translate(0,0) scale(1)"
+          : "translate(-50%,-50%) scale(1)";
+        if (isMobile) {
+          modal.style.top = "0";
+          modal.style.left = "0";
+          modal.style.height = "100vh";
+        }
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeCheckout() {
+        const overlay = document.getElementById("checkout-overlay");
+        const modal = document.getElementById("checkout-modal");
+        const isMobile = window.innerWidth <= 640;
+        overlay.style.opacity = "0";
+        overlay.style.pointerEvents = "none";
+        modal.style.opacity = "0";
+        modal.style.pointerEvents = "none";
+        modal.style.transform = isMobile
+          ? "translate(0,0) scale(.95)"
+          : "translate(-50%,-50%) scale(.95)";
+        document.body.style.overflow = "";
+        // Reset form
+        ["co-name", "co-email", "co-phone", "co-address", "co-custom"].forEach(
+          (id) => {
+            const el = document.getElementById(id);
+            if (el) el.value = "";
+          },
+        );
+        document.getElementById("co-error").style.display = "none";
+      }
+
+      function payWithPaystack() {
+        const name = document.getElementById("co-name").value.trim();
+        const email = document.getElementById("co-email").value.trim();
+        const phone = document.getElementById("co-phone").value.trim();
+        const address = document.getElementById("co-address").value.trim();
+        const custom = document.getElementById("co-custom").value.trim();
+        const errEl = document.getElementById("co-error");
+
+        if (!name || !email || !phone || !address || !selectedRegion) {
+          errEl.textContent = !selectedRegion
+            ? "Please select a shipping region above."
+            : "Please fill in all required fields.";
+          errEl.style.display = "block";
+          return;
+        }
+        errEl.style.display = "none";
+
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const shipping = selectedRegion.fee;
+        const totalUSD = subtotal + shipping;
+        // Paystack uses smallest currency unit (kobo for NGN, cents for USD/ZAR, etc.)
+        // Using USD — amount in cents
+        const amountInCents = Math.round(totalUSD * 100);
+
+        // Build metadata for the order
+        const metadata = {
+          custom_fields: [
+            {
+              display_name: "Customer Name",
+              variable_name: "customer_name",
+              value: name,
+            },
+            { display_name: "Phone", variable_name: "phone", value: phone },
+            {
+              display_name: "Shipping Address",
+              variable_name: "address",
+              value: address,
+            },
+            {
+              display_name: "Shipping Region",
+              variable_name: "region",
+              value: selectedRegion.label,
+            },
+            {
+              display_name: "Shipping Fee",
+              variable_name: "shipping_fee",
+              value: `$${shipping}`,
+            },
+            {
+              display_name: "Custom Jersey Name",
+              variable_name: "custom_name",
+              value: custom || "N/A",
+            },
+            {
+              display_name: "Items",
+              variable_name: "items",
+              value: cart
+                .map((i) => `${i.name} (${i.size}) x${i.qty}`)
+                .join(", "),
+            },
+          ],
+        };
+
+        // Initialize Paystack payment
+        // Save items info before cart gets cleared
+        const itemsSummary = cart
+          .map((i) => `${i.name} (${i.size}) x${i.qty}`)
+          .join(", ");
+        const itemsDetailed = cart
+          .map(
+            (i) =>
+              `• ${i.name} | Size: ${i.size} | Qty: ${i.qty} | $${(i.price * i.qty).toFixed(2)}`,
+          )
+          .join("\n");
+
+        const handler = PaystackPop.setup({
+          key: PAYSTACK_PUBLIC_KEY,
+          email: email,
+          amount: amountInCents,
+          currency: "USD",
+          ref:
+            "PDX-" +
+            Date.now() +
+            "-" +
+            Math.random().toString(36).substr(2, 6).toUpperCase(),
+          metadata: metadata,
+          callback: function (response) {
+            // Payment successful — clear cart
+            cart = [];
+            saveCart();
+            updateCartUI();
+            closeCheckout();
+            showToast(`Payment successful! Ref: ${response.reference}`);
+
+            // Send WhatsApp notification to team owner with full order details
+            const whatsappMsg =
+              `✅ *NEW PDX STORE ORDER — PAID*\n\n` +
+              `*Ref:* ${response.reference}\n` +
+              `*Status:* ✅ Payment Confirmed\n\n` +
+              `───── CUSTOMER ─────\n` +
+              `*Name:* ${name}\n` +
+              `*Email:* ${email}\n` +
+              `*Phone:* ${phone}\n` +
+              `*Address:* ${address}\n` +
+              (custom ? `*Custom Jersey Name:* ${custom}\n` : "") +
+              `\n───── SHIPPING ─────\n` +
+              `*Region:* ${selectedRegion.label}\n` +
+              `*Shipping Fee:* $${shipping.toFixed(2)}\n` +
+              `*ETA:* ${selectedRegion.eta}\n` +
+              `\n───── ORDER ─────\n` +
+              `${itemsDetailed}\n` +
+              `─────────────────\n` +
+              `*Subtotal:* $${subtotal.toFixed(2)}\n` +
+              `*Shipping:* $${shipping.toFixed(2)}\n` +
+              `*TOTAL PAID:* $${totalUSD.toFixed(2)}\n\n` +
+              `📦 Ready to ship!`;
+
+            const encoded = encodeURIComponent(whatsappMsg);
+            // Open WhatsApp with pre-filled order message after short delay
+            setTimeout(() => {
+              window.open(
+                `https://wa.me/${PDX_WHATSAPP}?text=${encoded}`,
+                "_blank",
+              );
+            }, 1500);
+          },
+          onClose: function () {
+            showToast("Payment window closed — no charge was made");
+          },
+        });
+        handler.openIframe();
+      }
+
+      async function handleCheckout() {
+        openCheckout();
+      }
+
+      // ─── RENDER PRODUCTS ─────────────────────────────────────────────
+      function renderProducts(cat = "all") {
+        const filtered =
+          cat === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.category === cat);
+        const grid = document.getElementById("products-grid");
+        const none = document.getElementById("no-products");
+
+        if (!filtered.length) {
+          grid.innerHTML = "";
+          none.style.display = "block";
+          return;
+        }
+        none.style.display = "none";
+
+        grid.innerHTML = filtered
+          .map(
+            (p, idx) => `
+          <div class="product-card reveal2" style="transition-delay:${idx * 90}ms;">
+            <!-- Main image -->
+            <div class="product-img-area" style="height:460px;">
+              <img id="mi-${p.id}" src="${p.images[0]}" alt="${p.name}" loading="lazy" />
+              ${p.tag ? `<div style="position:absolute;top:1rem;left:1rem;z-index:4;background:var(--pdx-red);padding:.28rem .9rem;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;">${p.tag}</div>` : ""}
+              <div style="position:absolute;top:1rem;right:1rem;z-index:4;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);padding:.3rem .85rem;">
+                <span style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:.04em;">$${p.price.toFixed(2)}</span>
+              </div>
+            </div>
+            <!-- Thumbnails -->
+            <div class="thumb-row">
+              ${p.images
+                .map(
+                  (img, i) => `
+                <button class="thumb-btn${i === 0 ? " active" : ""}" onclick="switchImg('${p.id}','${img}',this)">
+                  <img src="${img}" loading="lazy" />
+                </button>`,
+                )
+                .join("")}
+            </div>
+            <!-- Info -->
+            <div style="padding:1.5rem 1.5rem 1.75rem;flex:1;display:flex;flex-direction:column;gap:1.25rem;">
+              <div>
+                <h2 style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.8rem;text-transform:uppercase;letter-spacing:.04em;line-height:1;">${p.name}</h2>
+                <p style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--pdx-red);margin-top:.3rem;">${p.subtitle}</p>
+              </div>
+              <!-- Features -->
+              <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.35rem;">
+                ${p.features
+                  .map(
+                    (f) => `
+                  <li style="display:flex;align-items:center;gap:.5rem;">
+                    <span style="width:4px;height:4px;border-radius:50%;background:var(--pdx-red);flex-shrink:0;"></span>
+                    <span style="font-family:'Inter',sans-serif;font-size:.75rem;color:rgba(255,255,255,.35);">${f}</span>
+                  </li>`,
+                  )
+                  .join("")}
+              </ul>
+              <!-- Divider -->
+              <div style="width:100%;height:1px;background:rgba(255,255,255,.05);"></div>
+              <!-- Size selector -->
+              <div>
+                <p style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.6rem;">Select Size <button class="size-guide-btn" onclick="toggleSizeGuide(event)">Size Guide</button></p>
+                <div style="display:flex;flex-wrap:wrap;gap:.35rem;">
+                  ${p.sizes
+                    .map(
+                      (s) => `
+                    <button class="size-btn${p.oos.includes(s) ? " oos" : ""}"
+                      onclick="selectSize('${p.id}','${s}',this)"
+                      data-pid="${p.id}" data-size="${s}"
+                      ${p.oos.includes(s) ? "disabled" : ""}>${s}</button>`,
+                    )
+                    .join("")}
+                </div>
+                <p id="serr-${p.id}" style="display:none;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.1em;color:var(--pdx-red);margin-top:.5rem;">Please select a size to continue.</p>
+                <!-- Size Guide -->
+                <div id="sg-${p.id}" style="display:none;margin-top:.75rem;padding:.85rem;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);">
+                  <table style="width:100%;font-family:'Inter',sans-serif;font-size:.68rem;color:rgba(255,255,255,.4);border-collapse:collapse;">
+                    <tr style="border-bottom:1px solid rgba(255,255,255,.06);">
+                      <th style="text-align:left;padding:.35rem .4rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--pdx-red);">Size</th>
+                      <th style="text-align:center;padding:.35rem .4rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--pdx-red);">Chest</th>
+                      <th style="text-align:center;padding:.35rem .4rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--pdx-red);">Length</th>
+                    </tr>
+                    <tr><td style="padding:.3rem .4rem;">XS</td><td style="text-align:center;padding:.3rem .4rem;">86 cm</td><td style="text-align:center;padding:.3rem .4rem;">66 cm</td></tr>
+                    <tr><td style="padding:.3rem .4rem;">S</td><td style="text-align:center;padding:.3rem .4rem;">92 cm</td><td style="text-align:center;padding:.3rem .4rem;">69 cm</td></tr>
+                    <tr><td style="padding:.3rem .4rem;">M</td><td style="text-align:center;padding:.3rem .4rem;">98 cm</td><td style="text-align:center;padding:.3rem .4rem;">72 cm</td></tr>
+                    <tr><td style="padding:.3rem .4rem;">L</td><td style="text-align:center;padding:.3rem .4rem;">104 cm</td><td style="text-align:center;padding:.3rem .4rem;">75 cm</td></tr>
+                    <tr><td style="padding:.3rem .4rem;">XL</td><td style="text-align:center;padding:.3rem .4rem;">110 cm</td><td style="text-align:center;padding:.3rem .4rem;">78 cm</td></tr>
+                    <tr><td style="padding:.3rem .4rem;">XXL</td><td style="text-align:center;padding:.3rem .4rem;">116 cm</td><td style="text-align:center;padding:.3rem .4rem;">81 cm</td></tr>
+                  </table>
+                </div>
+              </div>
+              <!-- CTA -->
+              <button onclick="addItem('${p.id}')" class="btn-atc" style="margin-top:auto;">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                <span>Add to Cart</span>
+              </button>
+            </div>
+          </div>`,
+          )
+          .join("");
+
+        initReveal();
+      }
+
+      function toggleSizeGuide(e) {
+        e.stopPropagation();
+        const card = e.target.closest(".product-card");
+        if (!card) return;
+        const sg = card.querySelector('[id^="sg-"]');
+        if (sg)
+          sg.style.display = sg.style.display === "none" ? "block" : "none";
+      }
+
+      function switchImg(pid, src, btn) {
+        document.getElementById(`mi-${pid}`).src = src;
+        btn
+          .closest(".thumb-row")
+          .querySelectorAll(".thumb-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+
+      function selectSize(pid, size, btn) {
+        document
+          .querySelectorAll(`[data-pid="${pid}"]`)
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedSizes[pid] = size;
+        const err = document.getElementById(`serr-${pid}`);
+        if (err) err.style.display = "none";
+      }
+
+      function filterProducts(cat) {
+        document
+          .querySelectorAll(".filter-tab")
+          .forEach((t) =>
+            t.classList.toggle("active", t.dataset.filter === cat),
+          );
+        renderProducts(cat);
+      }
+
+      // ─── CART OPEN / CLOSE ───────────────────────────────────────────
+      function openCart() {
+        document.getElementById("cart-sidebar").classList.add("open");
+        document.getElementById("cart-overlay").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeCart() {
+        document.getElementById("cart-sidebar").classList.remove("open");
+        document.getElementById("cart-overlay").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      // ─── TOAST ───────────────────────────────────────────────────────
+      let _tt;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        document.getElementById("toast-msg").textContent = msg;
+        el.classList.add("show");
+        clearTimeout(_tt);
+        _tt = setTimeout(() => el.classList.remove("show"), 3000);
+      }
+
+      // ─── REVEAL ──────────────────────────────────────────────────────
+      function initReveal() {
+        const obs = new IntersectionObserver(
+          (entries, o) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-visible");
+                o.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.08 },
+        );
+        document
+          .querySelectorAll(".reveal2:not(.is-visible)")
+          .forEach((el) => obs.observe(el));
+      }
+
+      // ─── MOBILE MENU ─────────────────────────────────────────────────
+      const mm2 = document.getElementById("mobile-menu-v2");
+      const mb2 = document.getElementById("mobile-menu-btn2");
+      const mi2 = document.getElementById("menu-icon2");
+      let mo2 = false;
+      mb2.addEventListener("click", () =>
+        mo2 ? closeMobileMenu2() : openMobileMenu2(),
+      );
+      function openMobileMenu2() {
+        mo2 = true;
+        mm2.classList.add("open");
+        mi2.innerHTML = `<path d="M18 6L6 18M6 6l12 12" stroke="white" stroke-width="2" stroke-linecap="round"/>`;
+        document.body.style.overflow = "hidden";
+        document.body.style.position = "fixed";
+        document.body.style.width = "100%";
+      }
+      function closeMobileMenu2() {
+        mo2 = false;
+        mm2.classList.remove("open");
+        mi2.innerHTML = `<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>`;
+        document.body.style.overflow = "";
+        document.body.style.position = "";
+        document.body.style.width = "";
+      }
+
+      // ─── INIT ────────────────────────────────────────────────────────
+      document.getElementById("yr").textContent = new Date().getFullYear();
+      renderProducts();
+      updateCartUI();
+    </script>
+  </body>
+</html>

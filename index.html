@@ -1,0 +1,3566 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ParadoX Gaming — Africa's Elite CODM & Free Fire Organisation</title>
+    <meta
+      name="description"
+      content="ParadoX Gaming is Africa's premier competitive esports organisation, competing in Call of Duty Mobile and Free Fire. 10+ titles, 13 pro players, built to dominate."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://paradoxgaming.com/" />
+    <meta
+      property="og:title"
+      content="ParadoX Gaming — Africa's Elite CODM & Free Fire Organisation"
+    />
+    <meta
+      property="og:image"
+      content="https://paradoxgaming.com/assets/paradox-logo.png"
+    />
+    <meta property="og:site_name" content="ParadoX Gaming" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@PARADOX1AF" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <link rel="icon" type="image/png" href="assets/paradox-logo.png" />
+    <link rel="apple-touch-icon" href="assets/paradox-logo.png" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              barlow: ["Barlow Condensed", "sans-serif"],
+              inter: ["Inter", "sans-serif"],
+            },
+            colors: {
+              red: {
+                500: "#df2122",
+                600: "#df2122",
+                700: "#440000",
+                900: "#440000",
+              },
+            },
+            boxShadow: {
+              glow: "0 0 40px rgba(223,33,34,0.4)",
+              redsoft: "0 0 30px rgba(223,33,34,0.15)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Barlow Condensed — bold condensed for impact headlines -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --pdx-red: #df2122;
+        --pdx-dark: #440000;
+        --pdx-black: #050505;
+        --pdx-card: #0a0a0a;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--pdx-black);
+        color: white;
+        overflow-x: hidden;
+        font-family: "Inter", sans-serif;
+      }
+
+      ::selection {
+        background: var(--pdx-red);
+        color: #fff;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--pdx-red);
+      }
+
+      /* ── SCROLL PROGRESS ── */
+      #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2px;
+        width: 0%;
+        background: var(--pdx-red);
+        z-index: 200;
+        transition: width 0.1s linear;
+        pointer-events: none;
+      }
+
+      /* ── NAVBAR V2 — centered links, transparent → solid ── */
+      .navbar-v2 {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 10000;
+        transition: all 0.4s ease;
+      }
+      .navbar-v2.scrolled {
+        background: rgba(5, 5, 5, 0.95);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(223, 33, 34, 0.15);
+      }
+      .navbar-v2 .inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .nav2-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .nav2-logo img {
+        height: 44px;
+        width: auto;
+      }
+      .nav2-logo-text {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 1.6rem;
+        letter-spacing: 0.12em;
+        line-height: 1;
+      }
+
+      .nav2-links {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+      .nav2-link {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+        transition: color 0.25s;
+        position: relative;
+        padding: 4px 0;
+      }
+      .nav2-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--pdx-red);
+        transition: width 0.3s;
+      }
+      .nav2-link:hover {
+        color: white;
+      }
+      .nav2-link:hover::after {
+        width: 100%;
+      }
+      .nav2-link.active {
+        color: white;
+      }
+      .nav2-link.active::after {
+        width: 100%;
+      }
+
+      .nav2-right {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .nav2-socials {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .nav2-socials a {
+        color: rgba(255, 255, 255, 0.35);
+        transition: color 0.25s;
+      }
+      .nav2-socials a:hover {
+        color: white;
+      }
+
+      .nav2-store {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 0.85rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        background: var(--pdx-red);
+        color: white;
+        padding: 0.5rem 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: all 0.25s;
+        border: 1px solid var(--pdx-red);
+      }
+      .nav2-store:hover {
+        background: transparent;
+        color: var(--pdx-red);
+      }
+
+      /* ── MOBILE NAV ── */
+      .mobile-menu-v2 {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        width: 100vw !important;
+        height: 100vh !important;
+        background: #000 !important;
+        z-index: 9999 !important;
+        transform: translateY(-100%);
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+      .mobile-menu-v2.open {
+        transform: translateY(0) !important;
+      }
+
+      /* ── HERO V2 — CENTERED ── */
+      .hero-v2 {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #050505;
+      }
+      .hero-v2-bg {
+        position: absolute;
+        inset: 0;
+        transform: scale(1.08);
+        will-change: transform;
+      }
+
+      /* ── PARTICLES CANVAS ── */
+      #particles-canvas {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .hero-v2-overlay {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 0%,
+          rgba(0, 0, 0, 0.5) 100%
+        );
+        z-index: 2;
+      }
+      .hero-v2-vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 30%,
+          rgba(0, 0, 0, 0.85) 100%
+        );
+        z-index: 2;
+      }
+
+      /* Scanline effect */
+      .scanlines {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 3;
+        opacity: 0.03;
+        background: repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(0, 0, 0, 1) 2px,
+          rgba(0, 0, 0, 1) 4px
+        );
+      }
+
+      .hero-v2-content {
+        position: relative;
+        z-index: 5;
+        text-align: center;
+        padding: 0 1.5rem;
+        max-width: 900px;
+      }
+
+      /* ── HERO BADGE V2 ── */
+      .hero-v2-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        border: 1px solid rgba(223, 33, 34, 0.4);
+        padding: 0.35rem 1rem;
+        margin-bottom: 2.5rem;
+        backdrop-filter: blur(8px);
+        background: rgba(223, 33, 34, 0.08);
+        animation: badgeIn 0.7s 0.2s both;
+      }
+
+      /* ── HERO TITLE V2 — Barlow Condensed, massive ── */
+      .hero-v2-title {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 900;
+        font-size: clamp(64px, 12vw, 140px);
+        line-height: 0.88;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        margin-bottom: 2rem;
+      }
+      .hero-v2-title .line1 {
+        display: block;
+        color: white;
+        animation: titleSlideIn 0.8s 0.35s both;
+      }
+      .hero-v2-title .line2 {
+        display: block;
+        color: var(--pdx-red);
+        -webkit-text-stroke: 0;
+        animation: titleSlideIn 0.8s 0.5s both;
+      }
+      .hero-v2-title .line3 {
+        display: block;
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 0.32em;
+        letter-spacing: 0.14em;
+        font-weight: 700;
+        margin-top: 1.2em;
+        animation: subtitleIn 0.9s 0.7s both;
+      }
+
+      /* ── DIVIDER ── */
+      .hero-v2-divider {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        justify-content: center;
+        margin-bottom: 2.5rem;
+        animation: subtitleIn 0.9s 0.85s both;
+      }
+      .hero-v2-divider span {
+        width: 60px;
+        height: 1px;
+        background: linear-gradient(to right, transparent, var(--pdx-red));
+      }
+      .hero-v2-divider span:last-child {
+        transform: scaleX(-1);
+      }
+      .hero-v2-divider p {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 0.8rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      /* ── HERO BUTTONS V2 ── */
+      .hero-v2-btns {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.25rem;
+        margin-bottom: 3.5rem;
+        flex-wrap: wrap;
+        animation: fadeUp 0.9s 1s both;
+      }
+      .btn-v2-primary {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 1rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        background: var(--pdx-red);
+        color: white;
+        padding: 0.85rem 2.5rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--pdx-red);
+      }
+      .btn-v2-primary::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: white;
+        transform: translateX(-101%);
+        transition: transform 0.3s ease;
+      }
+      .btn-v2-primary:hover::before {
+        transform: translateX(0);
+      }
+      .btn-v2-primary:hover {
+        color: var(--pdx-red);
+      }
+      .btn-v2-primary span,
+      .btn-v2-primary svg {
+        position: relative;
+        z-index: 1;
+      }
+      .btn-v2-outline {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        background: transparent;
+        color: white;
+        padding: 0.85rem 2.5rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .btn-v2-outline:hover {
+        border-color: rgba(223, 33, 34, 0.6);
+        color: var(--pdx-red);
+      }
+
+      /* ── STATS V2 — horizontal pill ── */
+      .stats-v2 {
+        display: inline-flex;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        animation: fadeUp 0.9s 1.15s both;
+      }
+      .stat-v2 {
+        padding: 0.9rem 1.8rem;
+        text-align: center;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .stat-v2:last-child {
+        border-right: none;
+      }
+      .stat-v2-num {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 900;
+        font-size: 2rem;
+        color: white;
+        line-height: 1;
+      }
+      .stat-v2-label {
+        font-family: "Inter", sans-serif;
+        font-size: 0.6rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--pdx-red);
+        margin-top: 0.2rem;
+      }
+
+      /* ── SCROLL INDICATOR V2 ── */
+      .scroll-v2 {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        animation: fadeUp 1s 1.5s both;
+        z-index: 5;
+      }
+      .scroll-v2 span {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 0.65rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.3);
+      }
+      .scroll-v2-line {
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(to bottom, var(--pdx-red), transparent);
+        animation: scrollPulse 1.8s infinite;
+      }
+      @keyframes scrollPulse {
+        0%,
+        100% {
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* ── REVEAL ANIMATIONS ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* ── HERO CINEMATIC ANIMATIONS ── */
+      @keyframes badgeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-15px) scale(0.9);
+          filter: blur(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+          filter: blur(0);
+        }
+      }
+      @keyframes titleSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(50px) skewY(2deg);
+          filter: blur(6px);
+        }
+        60% {
+          opacity: 1;
+          filter: blur(0);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) skewY(0);
+          filter: blur(0);
+        }
+      }
+      @keyframes subtitleIn {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .reveal2 {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal2.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal2[data-dir="left"] {
+        transform: translateX(50px);
+      }
+      .reveal2[data-dir="right"] {
+        transform: translateX(-50px);
+      }
+      .reveal2[data-dir="left"].is-visible,
+      .reveal2[data-dir="right"].is-visible {
+        transform: translateX(0);
+      }
+
+      /* ── SECTION HEADERS V2 ── */
+      .section-tag {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.75rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: var(--pdx-red);
+        margin-bottom: 0.75rem;
+        display: block;
+      }
+      .section-h2 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 900;
+        font-size: clamp(3rem, 6vw, 5rem);
+        text-transform: uppercase;
+        line-height: 0.9;
+        letter-spacing: -0.01em;
+      }
+
+      /* ── ABOUT V2 ── */
+      .about-v2-stat {
+        border-left: 2px solid var(--pdx-red);
+        padding-left: 1rem;
+      }
+
+      /* ── ACHIEVEMENTS V2 — horizontal scrolling ticker ── */
+      .ticker-wrap {
+        overflow: hidden;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(223, 33, 34, 0.04);
+        padding: 0.75rem 0;
+      }
+      .ticker-track {
+        display: flex;
+        gap: 3rem;
+        animation: ticker 35s linear infinite;
+        white-space: nowrap;
+      }
+      .ticker-track:hover {
+        animation-play-state: paused;
+      }
+      @keyframes ticker {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .ticker-item {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-shrink: 0;
+      }
+      .ticker-item span.dot {
+        width: 5px;
+        height: 5px;
+        background: var(--pdx-red);
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .ticker-item.gold {
+        color: rgba(255, 200, 50, 0.7);
+      }
+
+      /* ── ACHIEVEMENTS GRID V2 ── */
+      .achievement-hidden {
+        display: none !important;
+      }
+      .achievements-expanded .achievement-hidden {
+        display: block !important;
+      }
+      .btn-see-more {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        background: transparent;
+        color: white;
+        padding: 0.7rem 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s;
+        cursor: pointer;
+        margin-top: 2rem;
+      }
+      .btn-see-more:hover {
+        border-color: rgba(223, 33, 34, 0.5);
+        color: var(--pdx-red);
+      }
+      .achievement-card-v2 {
+        background: linear-gradient(135deg, #0d0d0d 0%, #080808 100%);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 2rem 1.75rem 1.75rem;
+        position: relative;
+        overflow: hidden;
+        transition:
+          border-color 0.35s,
+          transform 0.35s,
+          box-shadow 0.35s;
+      }
+      .achievement-card-v2::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(
+          to right,
+          var(--pdx-red),
+          rgba(223, 33, 34, 0.2),
+          transparent
+        );
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .achievement-card-v2::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 32px;
+        height: 32px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        border-left: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .achievement-card-v2:hover {
+        border-color: rgba(223, 33, 34, 0.22);
+        transform: translateY(-6px);
+        box-shadow:
+          0 24px 48px rgba(0, 0, 0, 0.55),
+          0 0 0 1px rgba(223, 33, 34, 0.06);
+      }
+      .achievement-card-v2:hover::before {
+        transform: scaleX(1);
+      }
+      .achievement-num {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 900;
+        font-size: 4rem;
+        color: white;
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      .achievement-label {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.72rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--pdx-red);
+        margin-top: 0.4rem;
+      }
+      .achievement-desc {
+        font-family: "Inter", sans-serif;
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.3);
+        margin-top: 0.7rem;
+        line-height: 1.55;
+      }
+
+      /* ── ROSTER V2 ── */
+      .roster-tab-v2 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        padding: 0.5rem 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.35);
+        cursor: pointer;
+        transition: all 0.25s;
+      }
+      .roster-tab-v2:hover {
+        color: white;
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+      .roster-tab-v2.active {
+        background: var(--pdx-red);
+        color: white;
+        border-color: var(--pdx-red);
+      }
+      .roster-tab-v2.active-ff {
+        background: rgba(251, 146, 60, 0.15);
+        color: rgb(251, 146, 60);
+        border-color: rgb(251, 146, 60);
+      }
+
+      .roster-grid-v2 {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.6rem;
+      }
+
+      .player-card {
+        position: relative;
+        background: linear-gradient(
+          180deg,
+          rgba(6, 6, 6, 0.98) 0%,
+          rgba(2, 2, 2, 1) 100%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+        min-height: 560px;
+        transition:
+          transform 0.35s ease,
+          border-color 0.35s ease,
+          box-shadow 0.35s ease;
+      }
+      .player-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px
+          );
+        background-size: 26px 26px;
+        opacity: 0.18;
+        pointer-events: none;
+      }
+      .player-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(223, 33, 34, 0.35);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      }
+      .player-card-media {
+        position: relative;
+        height: 420px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at 50% 20%,
+            rgba(223, 33, 34, 0.12),
+            transparent 45%
+          ),
+          #000;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .player-card-media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.02) 0%,
+          rgba(0, 0, 0, 0.08) 38%,
+          rgba(0, 0, 0, 0.45) 72%,
+          rgba(0, 0, 0, 0.92) 100%
+        );
+        pointer-events: none;
+      }
+      .player-card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        transition: transform 0.45s ease;
+        filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.45));
+      }
+      .player-card:hover .player-card-media img {
+        transform: scale(1.04);
+      }
+      .player-card-status {
+        position: absolute;
+        top: 1.1rem;
+        right: 1.1rem;
+        z-index: 3;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.42rem 0.8rem;
+        background: rgba(8, 8, 8, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        backdrop-filter: blur(8px);
+      }
+      .player-card-status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        display: inline-block;
+        animation: pulse 2s infinite;
+      }
+      .player-card-status-text {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .player-card-body {
+        position: relative;
+        z-index: 2;
+        padding: 1.5rem 1.6rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+        background: linear-gradient(
+          180deg,
+          rgba(4, 4, 4, 0.94) 0%,
+          rgba(0, 0, 0, 1) 100%
+        );
+      }
+      .player-card-bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .player-card-name {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 900;
+        font-size: clamp(2rem, 2.4vw, 2.8rem);
+        line-height: 0.95;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #f5f5f5;
+        margin: 0;
+      }
+      .player-card-role {
+        margin-top: 0.9rem;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+      .player-card-icon {
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        opacity: 0.95;
+        margin-bottom: 0.25rem;
+      }
+      .player-card-icon svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .roster-group-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        margin-bottom: 1.25rem;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.82rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--pdx-red);
+      }
+      .roster-group-label-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--pdx-red);
+        display: inline-block;
+      }
+
+      @media (max-width: 1200px) {
+        .roster-grid-v2 {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .nav2-links {
+          gap: 1.25rem;
+        }
+        .nav2-link {
+          font-size: 0.75rem;
+          letter-spacing: 0.12em;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .roster-grid-v2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .player-card {
+          min-height: 480px;
+        }
+        .player-card-media {
+          height: 350px;
+        }
+        #achievements-grid {
+          grid-template-columns: repeat(2, 1fr) !important;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .navbar-v2 .inner {
+          padding: 0 1rem;
+          height: 64px;
+        }
+        .nav2-logo img {
+          height: 36px;
+        }
+        .nav2-logo-text {
+          font-size: 1.4rem;
+        }
+        .nav2-logo > div:nth-child(3),
+        .nav2-logo > div:nth-child(4) {
+          display: none !important;
+        }
+        .nav2-links {
+          display: none !important;
+        }
+        .nav2-socials {
+          display: none !important;
+        }
+        .nav2-store {
+          display: none !important;
+        }
+
+        .hero-v2 {
+          min-height: 100dvh;
+        }
+        .hero-v2-content {
+          padding: 0 1rem;
+        }
+        .hero-v2-badge {
+          padding: 0.25rem 0.75rem;
+          margin-bottom: 1.5rem;
+        }
+        .hero-v2-badge span:last-child {
+          font-size: 0.6rem !important;
+          letter-spacing: 0.12em !important;
+        }
+        .hero-v2-title {
+          font-size: clamp(44px, 13vw, 70px);
+          margin-bottom: 1.25rem;
+        }
+        .hero-v2-title .line3 {
+          font-size: 0.36em;
+          letter-spacing: 0.08em;
+          margin-top: 1em;
+        }
+        .hero-v2-divider {
+          margin-bottom: 1.5rem;
+        }
+        .hero-v2-divider span {
+          width: 30px;
+        }
+        .hero-v2-divider p {
+          font-size: 0.65rem;
+          letter-spacing: 0.18em;
+        }
+        .hero-v2-btns {
+          flex-direction: column;
+          gap: 0.75rem;
+          margin-bottom: 2rem;
+        }
+        .btn-v2-primary,
+        .btn-v2-outline {
+          width: 100%;
+          max-width: 280px;
+          justify-content: center;
+          padding: 0.75rem 1.5rem;
+          font-size: 0.9rem;
+        }
+
+        .stats-v2 {
+          flex-wrap: wrap;
+          max-width: 260px;
+        }
+        .stat-v2 {
+          padding: 0.6rem 0.9rem;
+          flex: 1 1 45%;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .stat-v2:nth-child(2) {
+          border-right: none;
+        }
+        .stat-v2:nth-child(3),
+        .stat-v2:nth-child(4) {
+          border-bottom: none;
+        }
+        .stat-v2-num {
+          font-size: 1.4rem;
+        }
+        .stat-v2-label {
+          font-size: 0.5rem;
+        }
+
+        .scroll-v2 {
+          display: none !important;
+        }
+
+        section {
+          padding-top: 4rem !important;
+          padding-bottom: 4rem !important;
+        }
+        .section-tag {
+          font-size: 0.65rem;
+        }
+        .section-h2 {
+          font-size: clamp(2rem, 8vw, 3rem);
+        }
+
+        #about > div > div {
+          grid-template-columns: 1fr !important;
+          gap: 2.5rem !important;
+        }
+        #about > div > div > div:first-child {
+          order: 1;
+        }
+        #about > div > div > div:last-child {
+          order: 2;
+        }
+        #about .about-v2-stat {
+          flex: 1;
+        }
+
+        #achievements-grid {
+          grid-template-columns: 1fr 1fr !important;
+          gap: 0.5rem !important;
+        }
+        .achievement-card-v2 {
+          padding: 1.25rem 1rem;
+        }
+        .achievement-num {
+          font-size: 2.5rem;
+        }
+        .achievement-label {
+          font-size: 0.6rem;
+          letter-spacing: 0.2em;
+        }
+        .achievement-desc {
+          font-size: 0.7rem;
+          display: none;
+        }
+
+        .roster-grid-v2 {
+          grid-template-columns: 1fr !important;
+          gap: 1rem !important;
+        }
+        .player-card {
+          min-height: auto;
+        }
+        .player-card-media {
+          height: 320px;
+        }
+        .player-card-body {
+          padding: 1.25rem;
+        }
+        .player-card-name {
+          font-size: 1.6rem;
+        }
+        .roster-tab-v2 {
+          font-size: 0.75rem;
+          padding: 0.4rem 1rem;
+        }
+
+        .timeline-v2::before {
+          left: 0 !important;
+          transform: none !important;
+        }
+        .timeline-item-v2 {
+          grid-template-columns: 1fr !important;
+          gap: 0.5rem;
+          padding-left: 1.75rem;
+          margin-bottom: 2rem;
+        }
+        .timeline-item-v2:nth-child(odd) .ti-content,
+        .timeline-item-v2:nth-child(even) .ti-content {
+          text-align: left !important;
+          grid-column: 1 !important;
+        }
+        .timeline-item-v2 > div:empty {
+          display: none;
+        }
+        .timeline-dot {
+          left: 0 !important;
+          transform: none !important;
+        }
+        .ti-title {
+          font-size: 1.3rem;
+        }
+        .ti-body {
+          font-size: 0.8rem;
+        }
+
+        .social-section {
+          padding: 4rem 0 !important;
+        }
+        .social-grid {
+          grid-template-columns: 1fr 1fr !important;
+        }
+        .social-card-v2 {
+          padding: 1.5rem 1rem;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .social-card-v2:nth-child(2n) {
+          border-right: none;
+        }
+        .social-icon-v2 {
+          width: 44px;
+          height: 44px;
+        }
+        .social-name-v2 {
+          font-size: 0.9rem;
+        }
+        .social-handle-v2 {
+          font-size: 0.65rem;
+          word-break: break-all;
+        }
+        .social-follow-v2 {
+          font-size: 0.6rem;
+        }
+
+        .final-v2 {
+          padding: 4rem 1rem !important;
+        }
+        .final-v2-title {
+          font-size: clamp(2.5rem, 12vw, 5rem);
+        }
+        .final-v2-hash {
+          font-size: 0.7rem;
+          letter-spacing: 0.3em;
+        }
+
+        .mobile-menu-v2 {
+          padding: 2rem;
+          height: 100dvh !important;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero-v2-title {
+          font-size: clamp(36px, 14vw, 56px);
+        }
+        .hero-v2-title .line3 {
+          font-size: 0.4em;
+        }
+        .stats-v2 {
+          max-width: 220px;
+        }
+        .stat-v2 {
+          padding: 0.5rem 0.6rem;
+        }
+        .stat-v2-num {
+          font-size: 1.2rem;
+        }
+
+        #achievements-grid {
+          grid-template-columns: 1fr !important;
+        }
+        .achievement-desc {
+          display: block;
+        }
+
+        .social-grid {
+          grid-template-columns: 1fr !important;
+        }
+        .social-card-v2 {
+          border-right: none;
+          padding: 2rem 1.5rem;
+        }
+
+        .mobile-menu-v2 button {
+          font-size: 1.8rem !important;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .hero-v2-title {
+          font-size: 32px;
+        }
+        .navbar-v2 .inner {
+          padding: 0 0.75rem;
+        }
+        .nav2-logo img {
+          height: 30px;
+        }
+        .nav2-logo-text {
+          font-size: 1.2rem;
+        }
+      }
+
+      @supports (-webkit-touch-callout: none) {
+        .hero-v2,
+        .mobile-menu-v2 {
+          min-height: -webkit-fill-available;
+        }
+      }
+
+      /* ── TIMELINE V2 — vertical line center ── */
+      .timeline-v2 {
+        position: relative;
+      }
+      .timeline-v2::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          var(--pdx-red),
+          transparent
+        );
+        transform: translateX(-50%);
+      }
+      .timeline-item-v2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin-bottom: 3rem;
+        align-items: start;
+      }
+      .timeline-item-v2:nth-child(odd) .ti-content {
+        text-align: right;
+      }
+      .timeline-item-v2:nth-child(even) .ti-content {
+        grid-column: 2;
+      }
+      .timeline-dot {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 12px;
+        height: 12px;
+        background: var(--pdx-red);
+        border: 2px solid var(--pdx-black);
+        box-shadow: 0 0 12px rgba(223, 33, 34, 0.6);
+        margin-top: 0.3rem;
+      }
+      .ti-year {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 900;
+        font-size: 1rem;
+        letter-spacing: 0.2em;
+        color: var(--pdx-red);
+        margin-bottom: 0.4rem;
+      }
+      .ti-title {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 1.6rem;
+        text-transform: uppercase;
+        color: white;
+        margin-bottom: 0.5rem;
+      }
+      .ti-body {
+        font-family: "Inter", sans-serif;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.45);
+        line-height: 1.6;
+      }
+
+      /* ── CONTACT V2 ── */
+      .social-section {
+        position: relative;
+        padding: 8rem 0 6rem;
+        overflow: hidden;
+      }
+      .social-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--pdx-red),
+          transparent
+        );
+      }
+      .social-section::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(255, 255, 255, 0.06),
+          transparent
+        );
+      }
+      .social-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 900px;
+        height: 500px;
+        background: radial-gradient(
+          ellipse,
+          rgba(223, 33, 34, 0.08) 0%,
+          transparent 65%
+        );
+        pointer-events: none;
+        filter: blur(40px);
+      }
+      .social-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+      }
+      .social-card-v2 {
+        position: relative;
+        padding: 3rem 2rem 2.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+        text-align: center;
+        text-decoration: none;
+        color: white;
+        transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        border-right: 1px solid rgba(255, 255, 255, 0.04);
+        background: transparent;
+        overflow: hidden;
+      }
+      .social-card-v2:last-child {
+        border-right: none;
+      }
+      .social-card-v2::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(223, 33, 34, 0.06) 0%,
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.45s;
+      }
+      .social-card-v2::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--pdx-red);
+        transform: scaleX(0);
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .social-card-v2:hover::before {
+        opacity: 1;
+      }
+      .social-card-v2:hover::after {
+        transform: scaleX(1);
+      }
+      .social-card-v2:hover {
+        background: rgba(255, 255, 255, 0.015);
+      }
+
+      .social-icon-v2 {
+        width: 56px;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+        z-index: 1;
+      }
+      .social-card-v2:hover .social-icon-v2 {
+        background: var(--pdx-red);
+        border-color: var(--pdx-red);
+        transform: scale(1.1);
+        box-shadow: 0 0 30px rgba(223, 33, 34, 0.35);
+      }
+      .social-name-v2 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        font-size: 1.2rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: white;
+        position: relative;
+        z-index: 1;
+      }
+      .social-handle-v2 {
+        font-family: "Inter", sans-serif;
+        font-size: 0.78rem;
+        color: var(--pdx-red);
+        position: relative;
+        z-index: 1;
+        transition: color 0.3s;
+      }
+      .social-card-v2:hover .social-handle-v2 {
+        color: rgba(223, 33, 34, 0.8);
+      }
+      .social-follow-v2 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.72rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.15);
+        transition: all 0.35s;
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .social-follow-v2 .arrow {
+        transition: transform 0.35s;
+        display: inline-block;
+      }
+      .social-card-v2:hover .social-follow-v2 {
+        color: white;
+        letter-spacing: 0.35em;
+      }
+      .social-card-v2:hover .social-follow-v2 .arrow {
+        transform: translateX(4px);
+      }
+
+      /* ── FOOTER V2 ── */
+      /* ── LOADING SCREEN ── */
+      .loading-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: #050505;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        transition:
+          opacity 0.6s ease,
+          visibility 0.6s ease;
+      }
+      .loading-screen.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .loading-logo {
+        width: 120px;
+        height: 120px;
+        animation: loadingPulse 1.4s ease-in-out infinite;
+      }
+      .loading-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 40px rgba(223, 33, 34, 0.3));
+      }
+      @keyframes loadingPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.7;
+        }
+        50% {
+          transform: scale(1.08);
+          opacity: 1;
+        }
+      }
+      .loading-bar-track {
+        width: 180px;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.06);
+        overflow: hidden;
+        position: relative;
+      }
+      .loading-bar-fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 0%;
+        background: var(--pdx-red);
+        transition: width 0.3s ease;
+      }
+      .loading-text {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 0.65rem;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.2);
+      }
+
+      /* ── FOOTER V2 — COMPACT ── */
+      .footer-v2 {
+        background: #000;
+        border-top: 1px solid rgba(223, 33, 34, 0.15);
+        padding: 0;
+      }
+
+      @media (max-width: 768px) {
+        .footer-v2 > div {
+          flex-direction: column;
+          text-align: center;
+          padding: 1.25rem 1rem !important;
+          gap: 0.75rem !important;
+        }
+      }
+
+      /* ── FINAL V2 ── */
+      .final-v2 {
+        background: #000;
+        padding: 8rem 1.5rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .final-v2-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 600px;
+        height: 400px;
+        background: radial-gradient(
+          ellipse,
+          rgba(223, 33, 34, 0.15) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .final-v2-title {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 900;
+        font-size: clamp(4rem, 10vw, 9rem);
+        text-transform: uppercase;
+        line-height: 0.85;
+        letter-spacing: -0.02em;
+      }
+      .final-v2-hash {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600;
+        font-size: 0.9rem;
+        letter-spacing: 0.5em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.2);
+        margin-top: 1.5rem;
+      }
+
+      /* ── HERO LOGO BACKGROUND ── */
+      .hero-logo-bg {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(1);
+        width: clamp(600px, 90vw, 1200px);
+        height: clamp(600px, 90vw, 1200px);
+        z-index: 2;
+        pointer-events: none;
+        opacity: 0;
+        animation: heroLogoFadeIn 2.5s 0.5s cubic-bezier(0.16, 1, 0.3, 1)
+          forwards;
+        will-change: transform, opacity;
+      }
+      .hero-logo-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 120px rgba(223, 33, 34, 0.15));
+        animation: logoBreathing 5s ease-in-out 3s infinite;
+      }
+      @keyframes heroLogoFadeIn {
+        from {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(0.92);
+          filter: blur(8px);
+        }
+        to {
+          opacity: 0.11;
+          transform: translate(-50%, -50%) scale(1);
+          filter: blur(0px);
+        }
+      }
+      @keyframes logoBreathing {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 120px rgba(223, 33, 34, 0.15));
+          transform: scale(1);
+        }
+        50% {
+          filter: drop-shadow(0 0 250px rgba(223, 33, 34, 0.45))
+            drop-shadow(0 0 80px rgba(223, 33, 34, 0.2));
+          transform: scale(1.03);
+        }
+      }
+      .hero-logo-bg.parallax-active {
+        animation: none;
+        opacity: 0.11;
+      }
+
+      @media (max-width: 768px) {
+        .hero-logo-bg {
+          width: clamp(400px, 95vw, 700px);
+          height: clamp(400px, 95vw, 700px);
+        }
+      }
+
+      /* ── GRID PATTERN ── */
+      .grid-bg {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.02) 1px,
+            transparent 1px
+          );
+        background-size: 50px 50px;
+      }
+
+      /* ── PREMIUM OUTLINE ── */
+      .premium-outline {
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ═══════════════════════════════════════════════════════ LOADING SCREEN -->
+    <div class="loading-screen" id="loading-screen">
+      <div class="loading-logo">
+        <img
+          src="assets/paradox-logo.png"
+          alt="PDX"
+          onerror="
+            document.getElementById('loading-screen').classList.add('hidden')
+          "
+        />
+      </div>
+      <div class="loading-bar-track">
+        <div class="loading-bar-fill" id="loading-bar"></div>
+      </div>
+      <div class="loading-text">Entering the ParadoX</div>
+    </div>
+
+    <div id="scroll-progress"></div>
+
+    <!-- ═══════════════════════════════════════════════════════ NAVBAR V2 -->
+    <nav class="navbar-v2" id="navbar">
+      <div class="inner">
+        <button onclick="scrollToSection('home')" class="nav2-logo">
+          <img
+            src="assets/paradox-logo.png"
+            alt="PDX"
+            onerror="this.style.display = 'none'"
+          />
+          <div class="nav2-logo-text">
+            PDX<span style="color: var(--pdx-red)">.</span>
+          </div>
+          <div
+            style="
+              width: 1px;
+              height: 20px;
+              background: rgba(255, 255, 255, 0.1);
+              margin: 0 0.15rem;
+            "
+          ></div>
+          <div
+            style="
+              font-family: &quot;Barlow Condensed&quot;, sans-serif;
+              font-weight: 700;
+              font-size: 0.65rem;
+              letter-spacing: 0.22em;
+              text-transform: uppercase;
+              color: rgba(255, 255, 255, 0.35);
+              line-height: 1;
+            "
+          >
+            ParadoX Gaming
+          </div>
+        </button>
+
+        <div class="nav2-links">
+          <button
+            onclick="scrollToSection('home')"
+            class="nav2-link active"
+            data-section="home"
+          >
+            Home
+          </button>
+          <button
+            onclick="scrollToSection('about')"
+            class="nav2-link"
+            data-section="about"
+          >
+            About
+          </button>
+          <button
+            onclick="scrollToSection('achievements')"
+            class="nav2-link"
+            data-section="achievements"
+          >
+            Titles
+          </button>
+          <button
+            onclick="scrollToSection('roster')"
+            class="nav2-link"
+            data-section="roster"
+          >
+            Roster
+          </button>
+          <button
+            onclick="scrollToSection('timeline')"
+            class="nav2-link"
+            data-section="timeline"
+          >
+            Journey
+          </button>
+        </div>
+
+        <div class="nav2-right">
+          <div class="nav2-socials hidden lg:flex">
+            <a
+              href="https://twitter.com/PARADOX1AF"
+              target="_blank"
+              rel="noopener"
+              aria-label="X"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com/PARADOXGAMING_AF"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+              style="margin-left: 0.75rem"
+            >
+              <svg
+                class="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a
+              href="https://www.tiktok.com/@paradox_af"
+              target="_blank"
+              rel="noopener"
+              aria-label="TikTok"
+              style="margin-left: 0.75rem"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.77 1.52V6.75a4.85 4.85 0 01-1-.06z"
+                />
+              </svg>
+            </a>
+          </div>
+          <a href="store.html" class="nav2-store hidden md:inline-flex">
+            <svg
+              class="w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 01-8 0" />
+            </svg>
+            <span>Store</span>
+          </a>
+          <button
+            id="mobile-menu-btn2"
+            class="md:hidden text-white"
+            style="position: relative; z-index: 10000"
+            aria-label="Menu"
+          >
+            <svg
+              id="menu-icon2"
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu V2 -->
+    <div id="mobile-menu-v2" class="mobile-menu-v2">
+      <button
+        onclick="scrollToSection2('home')"
+        style="
+          font-family: &quot;Barlow Condensed&quot;, sans-serif;
+          font-weight: 800;
+          font-size: 2.5rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: white;
+          transition: color 0.2s;
+        "
+        onmouseover="this.style.color = 'var(--pdx-red)'"
+        onmouseout="this.style.color = 'white'"
+      >
+        Home
+      </button>
+      <button
+        onclick="scrollToSection2('about')"
+        style="
+          font-family: &quot;Barlow Condensed&quot;, sans-serif;
+          font-weight: 800;
+          font-size: 2.5rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: white;
+          transition: color 0.2s;
+        "
+        onmouseover="this.style.color = 'var(--pdx-red)'"
+        onmouseout="this.style.color = 'white'"
+      >
+        About
+      </button>
+      <button
+        onclick="scrollToSection2('achievements')"
+        style="
+          font-family: &quot;Barlow Condensed&quot;, sans-serif;
+          font-weight: 800;
+          font-size: 2.5rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: white;
+          transition: color 0.2s;
+        "
+        onmouseover="this.style.color = 'var(--pdx-red)'"
+        onmouseout="this.style.color = 'white'"
+      >
+        Titles
+      </button>
+      <button
+        onclick="scrollToSection2('roster')"
+        style="
+          font-family: &quot;Barlow Condensed&quot;, sans-serif;
+          font-weight: 800;
+          font-size: 2.5rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: white;
+          transition: color 0.2s;
+        "
+        onmouseover="this.style.color = 'var(--pdx-red)'"
+        onmouseout="this.style.color = 'white'"
+      >
+        Roster
+      </button>
+      <button
+        onclick="scrollToSection2('timeline')"
+        style="
+          font-family: &quot;Barlow Condensed&quot;, sans-serif;
+          font-weight: 800;
+          font-size: 2.5rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: white;
+          transition: color 0.2s;
+        "
+        onmouseover="this.style.color = 'var(--pdx-red)'"
+        onmouseout="this.style.color = 'white'"
+      >
+        Journey
+      </button>
+      <div style="display: flex; gap: 1.5rem; margin-top: 0.5rem">
+        <a
+          href="https://twitter.com/PARADOX1AF"
+          target="_blank"
+          style="color: rgba(255, 255, 255, 0.4)"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+            />
+          </svg>
+        </a>
+        <a
+          href="https://www.instagram.com/PARADOXGAMING_AF"
+          target="_blank"
+          style="color: rgba(255, 255, 255, 0.4)"
+        >
+          <svg
+            class="w-5 h-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r=".5" fill="currentColor" />
+          </svg>
+        </a>
+        <a
+          href="https://www.tiktok.com/@paradox_af"
+          target="_blank"
+          style="color: rgba(255, 255, 255, 0.4)"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.77 1.52V6.75a4.85 4.85 0 01-1-.06z"
+            />
+          </svg>
+        </a>
+      </div>
+      <a
+        href="store.html"
+        onclick="closeMobileMenu2()"
+        style="
+          margin-top: 1rem;
+          padding: 0.85rem 3rem;
+          background: var(--pdx-red);
+          font-family: &quot;Barlow Condensed&quot;, sans-serif;
+          font-weight: 800;
+          font-size: 1rem;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          color: white;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+        "
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          viewBox="0 0 24 24"
+        >
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+        </svg>
+        STORE
+      </a>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════ HERO V2 -->
+    <section id="home" class="hero-v2">
+      <div class="hero-v2-bg" id="hero-bg-v2"></div>
+      <canvas id="particles-canvas"></canvas>
+      <div class="hero-v2-overlay"></div>
+      <div class="hero-v2-vignette"></div>
+      <div class="scanlines"></div>
+
+      <!-- Hero Logo Background — parallax + fade -->
+      <div class="hero-logo-bg" id="hero-logo-bg">
+        <img
+          src="assets/paradox-logo.png"
+          alt=""
+          aria-hidden="true"
+          onerror="this.parentElement.style.display = 'none'"
+        />
+      </div>
+
+      <!-- Central red glow -->
+      <div
+        style="
+          position: absolute;
+          top: 45%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 500px;
+          height: 500px;
+          background: radial-gradient(
+            circle,
+            rgba(223, 33, 34, 0.1) 0%,
+            transparent 60%
+          );
+          pointer-events: none;
+          z-index: 3;
+          filter: blur(50px);
+        "
+      ></div>
+
+      <div class="hero-v2-content" style="z-index: 5">
+        <div class="hero-v2-badge">
+          <span
+            style="
+              width: 6px;
+              height: 6px;
+              border-radius: 50%;
+              background: var(--pdx-red);
+              animation: pulse 2s infinite;
+              flex-shrink: 0;
+            "
+          ></span>
+          <span
+            style="
+              font-family: &quot;Barlow Condensed&quot;, sans-serif;
+              font-weight: 700;
+              font-size: 0.75rem;
+              letter-spacing: 0.25em;
+              text-transform: uppercase;
+              color: rgba(223, 33, 34, 0.9);
+            "
+            >CODM + FREE FIRE ORGANIZATION</span
+          >
+        </div>
+
+        <div class="hero-v2-title">
+          <span class="line1">Paradox</span>
+          <span class="line2">Gaming</span>
+          <span class="line3">Africa's Elite Esports Organisation</span>
+        </div>
+
+        <div class="hero-v2-divider">
+          <span></span>
+          <p>#EnterTheParadoX</p>
+          <span></span>
+        </div>
+
+        <div class="hero-v2-btns">
+          <a href="store.html" class="btn-v2-primary">
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 01-8 0" />
+            </svg>
+            <span>Visit Store</span>
+          </a>
+          <button onclick="scrollToSection('roster')" class="btn-v2-outline">
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 00-3-3.87" />
+              <path d="M16 3.13a4 4 0 010 7.75" />
+            </svg>
+            <span>Meet the Roster</span>
+          </button>
+        </div>
+
+        <div class="stats-v2">
+          <div class="stat-v2">
+            <div class="stat-v2-num" id="s1">0</div>
+            <div class="stat-v2-label">Titles</div>
+          </div>
+          <div class="stat-v2">
+            <div class="stat-v2-num" id="s2">0</div>
+            <div class="stat-v2-label">Players</div>
+          </div>
+          <div class="stat-v2">
+            <div class="stat-v2-num">2</div>
+            <div class="stat-v2-label">Games</div>
+          </div>
+          <div class="stat-v2">
+            <div class="stat-v2-num">#1</div>
+            <div class="stat-v2-label">Africa</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-v2 hidden md:flex">
+        <span>Scroll</span>
+        <div class="scroll-v2-line"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ TICKER -->
+    <div class="ticker-wrap">
+      <div class="ticker-track">
+        <div class="ticker-item">
+          <span class="dot"></span>CARRY1st SA Champions
+        </div>
+        <div class="ticker-item gold">
+          <span class="dot" style="background: rgba(255, 200, 50, 0.7)"></span
+          >Africa Championship
+        </div>
+        <div class="ticker-item">
+          <span class="dot"></span>African Giants — 1st Place
+        </div>
+        <div class="ticker-item gold">
+          <span class="dot" style="background: rgba(255, 200, 50, 0.7)"></span
+          >National M-PRO League
+        </div>
+        <div class="ticker-item"><span class="dot"></span>4x ROG Champions</div>
+        <div class="ticker-item gold">
+          <span class="dot" style="background: rgba(255, 200, 50, 0.7)"></span
+          >African Pro Series — 1st
+        </div>
+        <div class="ticker-item">
+          <span class="dot"></span>RX Ramadan Cup — 1st
+        </div>
+        <div class="ticker-item gold">
+          <span class="dot" style="background: rgba(255, 200, 50, 0.7)"></span
+          >ECS Free Fire — #1 Ranking
+        </div>
+        <div class="ticker-item">
+          <span class="dot"></span>Violence Cup — 1st
+        </div>
+        <div class="ticker-item gold">
+          <span class="dot" style="background: rgba(255, 200, 50, 0.7)"></span
+          >ACGL — 1st Place
+        </div>
+        <div class="ticker-item">
+          <span class="dot"></span>CARRY1st SA Champions
+        </div>
+        <div class="ticker-item gold">
+          <span class="dot" style="background: rgba(255, 200, 50, 0.7)"></span
+          >Africa Championship
+        </div>
+        <div class="ticker-item">
+          <span class="dot"></span>African Giants — 1st Place
+        </div>
+        <div class="ticker-item gold">
+          <span class="dot" style="background: rgba(255, 200, 50, 0.7)"></span
+          >National M-PRO League
+        </div>
+        <div class="ticker-item"><span class="dot"></span>4x ROG Champions</div>
+        <div class="ticker-item gold">
+          <span class="dot" style="background: rgba(255, 200, 50, 0.7)"></span
+          >African Pro Series — 1st
+        </div>
+        <div class="ticker-item">
+          <span class="dot"></span>RX Ramadan Cup — 1st
+        </div>
+        <div class="ticker-item gold">
+          <span class="dot" style="background: rgba(255, 200, 50, 0.7)"></span
+          >ECS Free Fire — #1 Ranking
+        </div>
+        <div class="ticker-item">
+          <span class="dot"></span>Violence Cup — 1st
+        </div>
+        <div class="ticker-item gold">
+          <span class="dot" style="background: rgba(255, 200, 50, 0.7)"></span
+          >ACGL — 1st Place
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════ ABOUT V2 -->
+    <section id="about" class="relative py-32 grid-bg">
+      <div
+        style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: linear-gradient(
+            135deg,
+            rgba(223, 33, 34, 0.04) 0%,
+            transparent 60%
+          );
+          pointer-events: none;
+        "
+      ></div>
+      <div
+        style="
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 0 2rem;
+          position: relative;
+          z-index: 1;
+        "
+      >
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+          "
+          class="max-w-full"
+        >
+          <div class="reveal2">
+            <span class="section-tag">/// About Us</span>
+            <h2 class="section-h2">
+              Forged in<br /><span style="color: var(--pdx-red)"
+                >Competition.</span
+              >
+            </h2>
+            <div
+              style="
+                width: 60px;
+                height: 2px;
+                background: var(--pdx-red);
+                margin: 1.5rem 0;
+              "
+            ></div>
+            <p
+              style="
+                font-family: &quot;Inter&quot;, sans-serif;
+                font-size: 0.95rem;
+                color: rgba(255, 255, 255, 0.5);
+                line-height: 1.8;
+                margin-bottom: 1rem;
+              "
+            >
+              Founded 27 March 2025, ParadoX Gaming was built with one vision —
+              create the strongest esports organisation in Africa and
+              Sub-Saharan Africa.
+            </p>
+            <p
+              style="
+                font-family: &quot;Inter&quot;, sans-serif;
+                font-size: 0.95rem;
+                color: rgba(255, 255, 255, 0.5);
+                line-height: 1.8;
+              "
+            >
+              Competing in Call of Duty: Mobile and Free Fire, both teams are
+              recognised as the #1 in Africa and SSA. Through discipline,
+              dedication, and a passion for competitive gaming, we push the
+              boundaries every season.
+            </p>
+            <div style="display: flex; gap: 2.5rem; margin-top: 2.5rem">
+              <div class="about-v2-stat">
+                <div
+                  style="
+                    font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                    font-weight: 900;
+                    font-size: 2.5rem;
+                    color: white;
+                    line-height: 1;
+                  "
+                >
+                  2025
+                </div>
+                <div
+                  style="
+                    font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                    font-size: 0.65rem;
+                    letter-spacing: 0.25em;
+                    text-transform: uppercase;
+                    color: var(--pdx-red);
+                    margin-top: 0.2rem;
+                  "
+                >
+                  Founded
+                </div>
+              </div>
+              <div class="about-v2-stat">
+                <div
+                  style="
+                    font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                    font-weight: 900;
+                    font-size: 2.5rem;
+                    color: white;
+                    line-height: 1;
+                  "
+                >
+                  Global
+                </div>
+                <div
+                  style="
+                    font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                    font-size: 0.65rem;
+                    letter-spacing: 0.25em;
+                    text-transform: uppercase;
+                    color: var(--pdx-red);
+                    margin-top: 0.2rem;
+                  "
+                >
+                  Vision
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="reveal2"
+            data-dir="left"
+            style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem"
+          >
+            <div class="achievement-card-v2">
+              <div class="achievement-num">10+</div>
+              <div class="achievement-label">Titles</div>
+              <div class="achievement-desc">
+                Championship wins across CODM and Free Fire
+              </div>
+            </div>
+            <div class="achievement-card-v2">
+              <div class="achievement-num">13</div>
+              <div class="achievement-label">Pro Players</div>
+              <div class="achievement-desc">
+                Elite athletes representing PDX
+              </div>
+            </div>
+            <div class="achievement-card-v2">
+              <div class="achievement-num">#1</div>
+              <div class="achievement-label">Africa & SSA</div>
+              <div class="achievement-desc">
+                Ranked #1 in both games across the continent
+              </div>
+            </div>
+            <div class="achievement-card-v2">
+              <div class="achievement-num">2</div>
+              <div class="achievement-label">Games</div>
+              <div class="achievement-desc">
+                CODM and Free Fire — dominant in both
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ ACHIEVEMENTS V2 -->
+    <section
+      id="achievements"
+      class="py-32"
+      style="background: linear-gradient(180deg, #000 0%, #050505 100%)"
+    >
+      <div style="max-width: 1280px; margin: 0 auto; padding: 0 2rem">
+        <div class="reveal2 text-center mb-16">
+          <span class="section-tag">/// Tournament History</span>
+          <h2 class="section-h2">
+            Elite
+            <span style="color: rgba(255, 255, 255, 0.22)">Achievements.</span>
+          </h2>
+          <p
+            style="
+              font-family: &quot;Inter&quot;, sans-serif;
+              font-size: 0.9rem;
+              color: rgba(255, 255, 255, 0.3);
+              margin-top: 1rem;
+              letter-spacing: 0.05em;
+            "
+          >
+            10+ titles across CODM and Free Fire — and counting.
+          </p>
+        </div>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+          "
+          id="achievements-grid"
+        >
+          <div class="reveal2 achievement-card-v2">
+            <div
+              style="
+                font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                font-size: 0.65rem;
+                letter-spacing: 0.25em;
+                text-transform: uppercase;
+                color: var(--pdx-red);
+                margin-bottom: 0.5rem;
+              "
+            >
+              CODM · 2025
+            </div>
+            <div class="achievement-num" style="font-size: 2.5rem">1st</div>
+            <div class="achievement-label">CARRY1st SA Champions</div>
+            <div class="achievement-desc">
+              Regional Call of Duty World Championship Qualification — Stage 3
+            </div>
+          </div>
+          <div
+            class="reveal2 achievement-card-v2"
+            style="transition-delay: 0.1s"
+          >
+            <div
+              style="
+                font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                font-size: 0.65rem;
+                letter-spacing: 0.25em;
+                text-transform: uppercase;
+                color: var(--pdx-red);
+                margin-bottom: 0.5rem;
+              "
+            >
+              CODM · 2025
+            </div>
+            <div class="achievement-num" style="font-size: 2.5rem">2nd</div>
+            <div class="achievement-label">Africa Championship</div>
+            <div class="achievement-desc">
+              Call of Duty World Championship — Stage 4
+            </div>
+          </div>
+          <div
+            class="reveal2 achievement-card-v2"
+            style="transition-delay: 0.2s"
+          >
+            <div
+              style="
+                font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                font-size: 0.65rem;
+                letter-spacing: 0.25em;
+                text-transform: uppercase;
+                color: var(--pdx-red);
+                margin-bottom: 0.5rem;
+              "
+            >
+              CODM · 2025
+            </div>
+            <div class="achievement-num" style="font-size: 2.5rem">4x</div>
+            <div class="achievement-label">ROG First Place</div>
+            <div class="achievement-desc">
+              Four consecutive ROG tournament victories
+            </div>
+          </div>
+          <div
+            class="reveal2 achievement-card-v2"
+            style="transition-delay: 0.3s"
+          >
+            <div
+              style="
+                font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                font-size: 0.65rem;
+                letter-spacing: 0.25em;
+                text-transform: uppercase;
+                color: var(--pdx-red);
+                margin-bottom: 0.5rem;
+              "
+            >
+              CODM · 2026
+            </div>
+            <div class="achievement-num" style="font-size: 2.5rem">1st</div>
+            <div class="achievement-label">African Pro Series</div>
+            <div class="achievement-desc">
+              Dominating the 2026 CODM competitive season
+            </div>
+          </div>
+          <div
+            class="reveal2 achievement-card-v2 achievement-hidden"
+            style="transition-delay: 0.1s"
+          >
+            <div
+              style="
+                font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                font-size: 0.65rem;
+                letter-spacing: 0.25em;
+                text-transform: uppercase;
+                color: rgba(251, 146, 60, 0.8);
+                margin-bottom: 0.5rem;
+              "
+            >
+              FREE FIRE · 2026
+            </div>
+            <div class="achievement-num" style="font-size: 2.5rem">#1</div>
+            <div class="achievement-label">ECS FF Ranking</div>
+            <div class="achievement-desc">
+              Currently ranked #1 for the ECS Free Fire ranking
+            </div>
+          </div>
+          <div
+            class="reveal2 achievement-card-v2 achievement-hidden"
+            style="transition-delay: 0.2s"
+          >
+            <div
+              style="
+                font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                font-size: 0.65rem;
+                letter-spacing: 0.25em;
+                text-transform: uppercase;
+                color: rgba(251, 146, 60, 0.8);
+                margin-bottom: 0.5rem;
+              "
+            >
+              FREE FIRE · 2026
+            </div>
+            <div class="achievement-num" style="font-size: 2.5rem">1st</div>
+            <div class="achievement-label">RX Ramadan Cup</div>
+            <div class="achievement-desc">
+              Dominant performance in the Ramadan Cup tournament
+            </div>
+          </div>
+          <div
+            class="reveal2 achievement-card-v2 achievement-hidden"
+            style="transition-delay: 0.3s"
+          >
+            <div
+              style="
+                font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                font-size: 0.65rem;
+                letter-spacing: 0.25em;
+                text-transform: uppercase;
+                color: rgba(251, 146, 60, 0.8);
+                margin-bottom: 0.5rem;
+              "
+            >
+              FREE FIRE · 2026
+            </div>
+            <div class="achievement-num" style="font-size: 2.5rem">1st</div>
+            <div class="achievement-label">Violence Cup</div>
+            <div class="achievement-desc">
+              Uncontested victory in the Violence Cup
+            </div>
+          </div>
+          <div
+            class="reveal2 achievement-card-v2 achievement-hidden"
+            style="transition-delay: 0.4s"
+          >
+            <div
+              style="
+                font-family: &quot;Barlow Condensed&quot;, sans-serif;
+                font-size: 0.65rem;
+                letter-spacing: 0.25em;
+                text-transform: uppercase;
+                color: rgba(251, 146, 60, 0.8);
+                margin-bottom: 0.5rem;
+              "
+            >
+              FREE FIRE · 2026
+            </div>
+            <div class="achievement-num" style="font-size: 2.5rem">1st</div>
+            <div class="achievement-label">ACGL</div>
+            <div class="achievement-desc">
+              African Cyber Gaming League — Free Fire champions
+            </div>
+          </div>
+        </div>
+        <div class="text-center">
+          <button id="achievements-toggle" class="btn-see-more">
+            <span id="achievements-toggle-text">Ver todos</span>
+            <svg
+              id="achievements-toggle-icon"
+              class="w-4 h-4 transition-transform"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ ROSTER V2 -->
+    <section
+      id="roster"
+      class="py-32 grid-bg"
+      style="background: var(--pdx-black)"
+    >
+      <div style="max-width: 1280px; margin: 0 auto; padding: 0 2rem">
+        <div
+          class="reveal2 mb-12"
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1.5rem;
+          "
+        >
+          <div>
+            <span class="section-tag">/// Active Roster</span>
+            <h2 class="section-h2">
+              The <span style="color: rgba(255, 255, 255, 0.3)">Squad.</span>
+            </h2>
+          </div>
+          <div style="display: flex; gap: 0.5rem">
+            <button
+              onclick="filterRoster2('codm')"
+              id="tab2-codm"
+              class="roster-tab-v2 active"
+            >
+              <span
+                style="display: inline-flex; align-items: center; gap: 0.4rem"
+                ><span
+                  style="
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50%;
+                    background: var(--pdx-red);
+                    display: inline-block;
+                  "
+                ></span
+                >CODM</span
+              >
+            </button>
+            <button
+              onclick="filterRoster2('freefire')"
+              id="tab2-freefire"
+              class="roster-tab-v2"
+            >
+              <span
+                style="display: inline-flex; align-items: center; gap: 0.4rem"
+                ><span
+                  style="
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50%;
+                    background: rgb(251, 146, 60);
+                    display: inline-block;
+                  "
+                ></span
+                >Free Fire</span
+              >
+            </button>
+          </div>
+        </div>
+
+        <div id="block2-codm">
+          <div id="roster-grid2-codm" class="roster-grid-v2"></div>
+        </div>
+
+        <div id="block2-freefire" style="display: none">
+          <div id="roster-grid2-ff" class="roster-grid-v2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ TIMELINE V2 -->
+    <section id="timeline" class="py-32 bg-black">
+      <div style="max-width: 1280px; margin: 0 auto; padding: 0 2rem">
+        <div class="reveal2 text-center mb-20">
+          <span class="section-tag">/// The ParadoX Journey</span>
+          <h2 class="section-h2">
+            How We
+            <span style="color: rgba(255, 255, 255, 0.3)">Got Here.</span>
+          </h2>
+        </div>
+        <div class="timeline-v2" style="position: relative">
+          <div class="timeline-item-v2 reveal2 relative">
+            <div
+              class="timeline-dot"
+              style="position: absolute; top: 0.5rem"
+            ></div>
+            <div class="ti-content" style="text-align: right">
+              <div class="ti-year">March 2025</div>
+              <div class="ti-title">Foundation</div>
+              <div class="ti-body">
+                ParadoX Gaming established on 27 March 2025 with a clear vision
+                — build the strongest esports organisation in Africa and SSA.
+              </div>
+            </div>
+            <div></div>
+          </div>
+          <div
+            class="timeline-item-v2 reveal2 relative"
+            style="transition-delay: 0.15s"
+          >
+            <div
+              class="timeline-dot"
+              style="position: absolute; top: 0.5rem"
+            ></div>
+            <div></div>
+            <div class="ti-content">
+              <div class="ti-year">2025</div>
+              <div class="ti-title">First Titles</div>
+              <div class="ti-body">
+                CARRY1st SA Champions, Africa Championship 2nd, African Giants
+                1st, National M-PRO League 1st, 4x ROG 1st, SAEC 1st, EACS
+                Championship 3rd.
+              </div>
+            </div>
+          </div>
+          <div
+            class="timeline-item-v2 reveal2 relative"
+            style="transition-delay: 0.3s"
+          >
+            <div
+              class="timeline-dot"
+              style="position: absolute; top: 0.5rem"
+            ></div>
+            <div class="ti-content" style="text-align: right">
+              <div class="ti-year">2026</div>
+              <div class="ti-title">Expanding Dominance</div>
+              <div class="ti-body">
+                CODM: Xylon Cup 3rd, African Pro Series 1st. Free Fire: RX
+                Ramadan Cup 1st, Violence Cup 1st, ACGL 1st, Carmy Gaming Cup
+                1st, ECS Free Fire #1.
+              </div>
+            </div>
+            <div></div>
+          </div>
+          <div
+            class="timeline-item-v2 reveal2 relative"
+            style="transition-delay: 0.45s"
+          >
+            <div
+              class="timeline-dot"
+              style="position: absolute; top: 0.5rem"
+            ></div>
+            <div></div>
+            <div class="ti-content">
+              <div class="ti-year">Today</div>
+              <div class="ti-title">Africa's Finest</div>
+              <div class="ti-body">
+                Recognised as the #1 organisation in Africa and SSA in both CODM
+                and Free Fire. The standard others chase.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ CONTACT V2 -->
+    <section
+      id="contact"
+      class="social-section"
+      style="background: var(--pdx-black)"
+    >
+      <div class="social-glow"></div>
+      <div
+        style="
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 0 2rem;
+          position: relative;
+          z-index: 1;
+        "
+      >
+        <div class="reveal2 text-center" style="margin-bottom: 4rem">
+          <span class="section-tag">/// Follow The Org</span>
+          <h2 class="section-h2" style="margin-bottom: 1rem">
+            Connect with
+            <span style="color: var(--pdx-red)"
+              >PDX<span style="color: white">.</span></span
+            >
+          </h2>
+          <p
+            style="
+              font-family: &quot;Inter&quot;, sans-serif;
+              font-size: 0.9rem;
+              color: rgba(255, 255, 255, 0.25);
+              max-width: 460px;
+              margin: 0 auto;
+              line-height: 1.7;
+            "
+          >
+            Stay updated with match results, behind-the-scenes content, roster
+            announcements and exclusive drops.
+          </p>
+        </div>
+
+        <div
+          class="social-grid"
+          style="border: 1px solid rgba(255, 255, 255, 0.04)"
+        >
+          <a
+            href="https://twitter.com/PARADOX1AF"
+            target="_blank"
+            rel="noopener"
+            class="social-card-v2 reveal2"
+          >
+            <div class="social-icon-v2">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                />
+              </svg>
+            </div>
+            <div class="social-name-v2">X / Twitter</div>
+            <div class="social-handle-v2">@PARADOX1AF</div>
+            <div class="social-follow-v2">
+              Follow <span class="arrow">→</span>
+            </div>
+          </a>
+
+          <a
+            href="https://www.instagram.com/PARADOXGAMING_AF"
+            target="_blank"
+            rel="noopener"
+            class="social-card-v2 reveal2"
+            style="transition-delay: 0.1s"
+          >
+            <div class="social-icon-v2">
+              <svg
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r=".5" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="social-name-v2">Instagram</div>
+            <div class="social-handle-v2">@PARADOXGAMING_AF</div>
+            <div class="social-follow-v2">
+              Follow <span class="arrow">→</span>
+            </div>
+          </a>
+
+          <a
+            href="https://www.tiktok.com/@paradox_af"
+            target="_blank"
+            rel="noopener"
+            class="social-card-v2 reveal2"
+            style="transition-delay: 0.2s"
+          >
+            <div class="social-icon-v2">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.77 1.52V6.75a4.85 4.85 0 01-1-.06z"
+                />
+              </svg>
+            </div>
+            <div class="social-name-v2">TikTok</div>
+            <div class="social-handle-v2">@paradox_af</div>
+            <div class="social-follow-v2">
+              Follow <span class="arrow">→</span>
+            </div>
+          </a>
+
+          <a
+            href="mailto:Paradoxaf700@gmail.com"
+            class="social-card-v2 reveal2"
+            style="transition-delay: 0.3s"
+          >
+            <div class="social-icon-v2">
+              <svg
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </div>
+            <div class="social-name-v2">Email</div>
+            <div class="social-handle-v2">Paradoxaf700@gmail.com</div>
+            <div class="social-follow-v2">
+              Contact <span class="arrow">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ FINAL V2 -->
+    <section class="final-v2">
+      <div class="final-v2-glow"></div>
+      <div style="position: relative; z-index: 1">
+        <div class="final-v2-title reveal2">
+          <span style="display: block; color: white">Enter The</span>
+          <span style="display: block; color: var(--pdx-red)"
+            >ParadoX<span style="color: white">.</span></span
+          >
+        </div>
+        <div class="final-v2-hash">#EnterTheParadoX</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════ FOOTER V2 -->
+    <footer class="footer-v2">
+      <div
+        style="
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 1.75rem 2rem;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+        "
+      >
+        <button
+          onclick="scrollToSection('home')"
+          style="
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.5;
+            transition: opacity 0.25s;
+          "
+          onmouseover="this.style.opacity = '1'"
+          onmouseout="this.style.opacity = '.5'"
+        >
+          <img
+            src="assets/paradox-logo.png"
+            alt="PDX"
+            style="height: 24px; width: auto"
+            onerror="this.style.display = 'none'"
+          />
+          <span
+            style="
+              font-family: &quot;Barlow Condensed&quot;, sans-serif;
+              font-weight: 800;
+              font-size: 1.1rem;
+              letter-spacing: 0.12em;
+              color: white;
+            "
+            >PDX<span style="color: var(--pdx-red)">.</span></span
+          >
+        </button>
+        <p
+          id="copyright-v2"
+          style="
+            font-family: &quot;Inter&quot;, sans-serif;
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.2);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+          "
+        ></p>
+        <div style="display: flex; align-items: center; gap: 1rem">
+          <a
+            href="mailto:Paradoxaf700@gmail.com"
+            style="
+              font-family: &quot;Inter&quot;, sans-serif;
+              font-size: 0.65rem;
+              color: rgba(255, 255, 255, 0.25);
+              transition: color 0.25s;
+              text-decoration: none;
+            "
+            onmouseover="this.style.color = '#df2122'"
+            onmouseout="this.style.color = 'rgba(255,255,255,.25)'"
+            >Paradoxaf700@gmail.com</a
+          >
+          <div
+            style="
+              width: 1px;
+              height: 12px;
+              background: rgba(255, 255, 255, 0.08);
+            "
+          ></div>
+          <div style="display: flex; gap: 0.75rem">
+            <a
+              href="https://twitter.com/PARADOX1AF"
+              target="_blank"
+              style="color: rgba(255, 255, 255, 0.25); transition: color 0.25s"
+              onmouseover="this.style.color = 'white'"
+              onmouseout="this.style.color = 'rgba(255,255,255,.25)'"
+              ><svg
+                style="width: 12px; height: 12px"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                /></svg
+            ></a>
+            <a
+              href="https://www.instagram.com/PARADOXGAMING_AF"
+              target="_blank"
+              style="color: rgba(255, 255, 255, 0.25); transition: color 0.25s"
+              onmouseover="this.style.color = 'white'"
+              onmouseout="this.style.color = 'rgba(255,255,255,.25)'"
+              ><svg
+                style="width: 12px; height: 12px"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" /></svg
+            ></a>
+            <a
+              href="https://www.tiktok.com/@paradox_af"
+              target="_blank"
+              style="color: rgba(255, 255, 255, 0.25); transition: color 0.25s"
+              onmouseover="this.style.color = 'white'"
+              onmouseout="this.style.color = 'rgba(255,255,255,.25)'"
+              ><svg
+                style="width: 12px; height: 12px"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.17 8.17 0 004.77 1.52V6.75a4.85 4.85 0 01-1-.06z"
+                /></svg
+            ></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      // ─── LOADING SCREEN ──────────────────────────────────────────────
+      (function () {
+        const loadingScreen = document.getElementById("loading-screen");
+        const loadingBar = document.getElementById("loading-bar");
+        if (!loadingScreen || !loadingBar) return;
+
+        let progress = 0;
+        const interval = setInterval(() => {
+          progress += Math.random() * 25 + 10;
+          if (progress > 95) progress = 95;
+          loadingBar.style.width = progress + "%";
+        }, 200);
+
+        window.addEventListener("load", () => {
+          clearInterval(interval);
+          loadingBar.style.width = "100%";
+          setTimeout(() => {
+            loadingScreen.classList.add("hidden");
+            document.body.style.overflow = "";
+          }, 500);
+        });
+
+        // Failsafe — hide after 4s max
+        setTimeout(() => {
+          clearInterval(interval);
+          loadingBar.style.width = "100%";
+          setTimeout(() => loadingScreen.classList.add("hidden"), 300);
+        }, 4000);
+      })();
+
+      // ─── ROSTER DATA ─────────────────────────────────────────────────
+      const roster2 = [
+        {
+          id: 1,
+          name: "EYUR",
+          role: "Pro Player",
+          game: "codm",
+          image: "assets/Eyur.PNG",
+        },
+        {
+          id: 2,
+          name: "KARIZMA",
+          role: "Pro Player",
+          game: "codm",
+          image: "assets/Karizma.PNG",
+        },
+        {
+          id: 3,
+          name: "DEVICE",
+          role: "Pro Player",
+          game: "codm",
+          image: "assets/Device.PNG",
+        },
+        {
+          id: 4,
+          name: "MANTRA",
+          role: "Pro Player",
+          game: "codm",
+          image: "assets/Mantra.PNG",
+        },
+        {
+          id: 5,
+          name: "7KXN",
+          role: "Pro Player",
+          game: "codm",
+          image: "assets/7KXN.PNG",
+        },
+        {
+          id: 6,
+          name: "RUIN",
+          role: "Pro Player",
+          game: "codm",
+          image: "assets/Ruin.PNG",
+        },
+        {
+          id: 7,
+          name: "DARROKS",
+          role: "Pro Player",
+          game: "codm",
+          image: "assets/Darroks.PNG",
+        },
+        {
+          id: 8,
+          name: "WINDY",
+          role: "Pro Player",
+          game: "freefire",
+          image: "assets/Windy.PNG",
+        },
+        {
+          id: 9,
+          name: "DENRIQUE",
+          role: "Pro Player",
+          game: "freefire",
+          image: "assets/Denrique.PNG",
+        },
+        {
+          id: 10,
+          name: "SNEAKY",
+          role: "Pro Player",
+          game: "freefire",
+          image: "assets/Sneaky.PNG",
+        },
+        {
+          id: 11,
+          name: "SNIPE",
+          role: "Pro Player",
+          game: "freefire",
+          image: "assets/Snipe.PNG",
+        },
+      ];
+
+      // ─── PLAYER CARD ─────────────────────────────────────────────
+      function playerRowCard(p, i) {
+        const isFF = p.game === "freefire";
+        const accent = isFF ? "rgb(251,146,60)" : "var(--pdx-red)";
+        const iconSvg = isFF
+          ? `<svg viewBox="0 0 24 24" fill="none" stroke="${accent}" stroke-width="2"><path d="M13 3L4 14h6l-1 7 9-11h-6l1-7z"/></svg>`
+          : `<svg viewBox="0 0 24 24" fill="none" stroke="${accent}" stroke-width="2"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2.5"></circle></svg>`;
+        return `
+          <div class="player-card reveal2" style="transition-delay:${i * 70}ms;">
+            <div class="player-card-media">
+              <div class="player-card-status">
+                <span class="player-card-status-dot" style="background:${accent};"></span>
+                <span class="player-card-status-text">ACTIVE</span>
+              </div>
+              <img src="${p.image}" alt="${p.name}" loading="lazy" />
+            </div>
+            <div class="player-card-body">
+              <div class="player-card-bottom">
+                <div>
+                  <h3 class="player-card-name">${p.name}</h3>
+                  <div class="player-card-role" style="color:${accent};">${p.role}</div>
+                </div>
+                <div class="player-card-icon">${iconSvg}</div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function renderRoster2() {
+        document.getElementById("roster-grid2-codm").innerHTML = roster2
+          .filter((p) => p.game === "codm")
+          .map((p, i) => playerRowCard(p, i))
+          .join("");
+        document.getElementById("roster-grid2-ff").innerHTML = roster2
+          .filter((p) => p.game === "freefire")
+          .map((p, i) => playerRowCard(p, i))
+          .join("");
+        initReveal2();
+      }
+
+      function filterRoster2(game) {
+        ["codm", "freefire"].forEach((t) => {
+          const tab = document.getElementById(`tab2-${t}`);
+          tab.classList.remove("active", "active-ff");
+        });
+        document
+          .getElementById(`tab2-${game}`)
+          .classList.add(game === "freefire" ? "active-ff" : "active");
+        document.getElementById("block2-codm").style.display =
+          game === "codm" ? "" : "none";
+        document.getElementById("block2-freefire").style.display =
+          game === "freefire" ? "" : "none";
+        initReveal2();
+      }
+
+      // ─── SCROLL ──────────────────────────────────────────────────────
+      function scrollToSection(id, close) {
+        if (close) closeMobileMenu2();
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }
+      function scrollToSection2(id) {
+        scrollToSection(id, true);
+      }
+
+      // ─── NAVBAR ──────────────────────────────────────────────────────
+      const navbar = document.getElementById("navbar");
+      const navLinks = document.querySelectorAll(".nav2-link[data-section]");
+      const sections = document.querySelectorAll("section[id]");
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          navbar.classList.toggle("scrolled", window.scrollY > 60);
+          const pct =
+            (window.scrollY /
+              (document.documentElement.scrollHeight - window.innerHeight)) *
+            100;
+          document.getElementById("scroll-progress").style.width = pct + "%";
+          let cur = "";
+          sections.forEach((s) => {
+            if (window.scrollY >= s.offsetTop - 150) cur = s.id;
+          });
+          navLinks.forEach((l) =>
+            l.classList.toggle("active", l.dataset.section === cur),
+          );
+        },
+        { passive: true },
+      );
+
+      // ─── MOBILE MENU ─────────────────────────────────────────────────
+      const mobileMenu2 = document.getElementById("mobile-menu-v2");
+      const mobileBtn2 = document.getElementById("mobile-menu-btn2");
+      const menuIcon2 = document.getElementById("menu-icon2");
+      let mobileOpen2 = false;
+
+      mobileBtn2.addEventListener("click", () =>
+        mobileOpen2 ? closeMobileMenu2() : openMobileMenu2(),
+      );
+
+      function openMobileMenu2() {
+        mobileOpen2 = true;
+        mobileMenu2.classList.add("open");
+        menuIcon2.innerHTML = `<path d="M18 6L6 18M6 6l12 12" stroke="white" stroke-width="2" stroke-linecap="round"/>`;
+        document.body.style.overflow = "hidden";
+        document.body.style.position = "fixed";
+        document.body.style.width = "100%";
+      }
+      function closeMobileMenu2() {
+        mobileOpen2 = false;
+        mobileMenu2.classList.remove("open");
+        menuIcon2.innerHTML = `<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>`;
+        document.body.style.overflow = "";
+        document.body.style.position = "";
+        document.body.style.width = "";
+      }
+
+      // ─── PARALLAX ────────────────────────────────────────────────────
+      const heroBg2 = document.getElementById("hero-bg-v2");
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (heroBg2)
+            heroBg2.style.transform = `scale(1.08) translateY(${window.scrollY * 0.25}px)`;
+        },
+        { passive: true },
+      );
+
+      // ─── COUNTER ─────────────────────────────────────────────────────
+      function animateCounter2(el, target, suffix = "") {
+        const t0 = performance.now();
+        (function step(now) {
+          const p = Math.min((now - t0) / 1600, 1);
+          el.textContent =
+            Math.round((1 - Math.pow(1 - p, 3)) * target) + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      }
+      setTimeout(() => {
+        animateCounter2(document.getElementById("s1"), 10, "+");
+        animateCounter2(document.getElementById("s2"), 13);
+      }, 800);
+
+      // ─── REVEAL ──────────────────────────────────────────────────────
+      function initReveal2() {
+        const obs = new IntersectionObserver(
+          (entries, o) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-visible");
+                o.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        document
+          .querySelectorAll(".reveal2:not(.is-visible)")
+          .forEach((el) => obs.observe(el));
+      }
+
+      // ─── COPYRIGHT ───────────────────────────────────────────────────
+      document.getElementById("copyright-v2").textContent =
+        `© ${new Date().getFullYear()} ParadoX Gaming. All Rights Reserved.`;
+
+      renderRoster2();
+      initReveal2();
+      lucide.createIcons();
+
+      // ─── ACHIEVEMENTS TOGGLE ─────────────────────────────────────────
+      const achievGrid = document.getElementById("achievements-grid");
+      const achievBtn = document.getElementById("achievements-toggle");
+      const achievText = document.getElementById("achievements-toggle-text");
+      const achievIcon = document.getElementById("achievements-toggle-icon");
+      let achievExpanded = false;
+
+      achievBtn.addEventListener("click", () => {
+        achievExpanded = !achievExpanded;
+        achievGrid.classList.toggle("achievements-expanded", achievExpanded);
+        achievText.textContent = achievExpanded ? "Ver menos" : "Ver todos";
+        achievIcon.style.transform = achievExpanded
+          ? "rotate(180deg)"
+          : "rotate(0deg)";
+        if (achievExpanded) initReveal2();
+      });
+
+      // ─── PARTICLES SYSTEM ──────────────────────────────────────────
+      (function () {
+        const canvas = document.getElementById("particles-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let w,
+          h,
+          particles = [];
+        const PARTICLE_COUNT = 80;
+        const CONNECT_DIST = 120;
+
+        function resize() {
+          const hero = canvas.closest(".hero-v2");
+          w = canvas.width = hero.offsetWidth;
+          h = canvas.height = hero.offsetHeight;
+        }
+
+        function createParticle() {
+          const isRed = Math.random() > 0.35;
+          return {
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.3,
+            vy: (Math.random() - 0.5) * 0.3,
+            r: Math.random() * 2 + 0.5,
+            alpha: Math.random() * 0.5 + 0.15,
+            color: isRed ? "223,33,34" : "255,255,255",
+            pulseSpeed: Math.random() * 0.01 + 0.005,
+            pulseOffset: Math.random() * Math.PI * 2,
+          };
+        }
+
+        function init() {
+          resize();
+          particles = [];
+          for (let i = 0; i < PARTICLE_COUNT; i++) {
+            particles.push(createParticle());
+          }
+        }
+
+        let time = 0;
+        function draw() {
+          ctx.clearRect(0, 0, w, h);
+          time += 0.016;
+
+          for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+              const dx = particles[i].x - particles[j].x;
+              const dy = particles[i].y - particles[j].y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < CONNECT_DIST) {
+                const lineAlpha = (1 - dist / CONNECT_DIST) * 0.06;
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.strokeStyle = `rgba(223,33,34,${lineAlpha})`;
+                ctx.lineWidth = 0.5;
+                ctx.stroke();
+              }
+            }
+          }
+
+          for (const p of particles) {
+            const pulse =
+              Math.sin(time * p.pulseSpeed * 60 + p.pulseOffset) * 0.15 + 0.85;
+            const a = p.alpha * pulse;
+
+            if (p.r > 1.5) {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
+              const grad = ctx.createRadialGradient(
+                p.x,
+                p.y,
+                0,
+                p.x,
+                p.y,
+                p.r * 4,
+              );
+              grad.addColorStop(0, `rgba(${p.color},${a * 0.15})`);
+              grad.addColorStop(1, `rgba(${p.color},0)`);
+              ctx.fillStyle = grad;
+              ctx.fill();
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${p.color},${a})`;
+            ctx.fill();
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < -10) p.x = w + 10;
+            if (p.x > w + 10) p.x = -10;
+            if (p.y < -10) p.y = h + 10;
+            if (p.y > h + 10) p.y = -10;
+          }
+
+          requestAnimationFrame(draw);
+        }
+
+        init();
+        draw();
+        window.addEventListener("resize", () => {
+          resize();
+        });
+      })();
+
+      // ─── HERO LOGO PARALLAX ──────────────────────────────────────
+      (function () {
+        const logoEl = document.getElementById("hero-logo-bg");
+        if (!logoEl) return;
+
+        // Wait for fade-in animation to complete, then switch to JS-controlled
+        setTimeout(() => {
+          logoEl.classList.add("parallax-active");
+        }, 3000);
+
+        let ticking = false;
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (!ticking) {
+              requestAnimationFrame(() => {
+                const scrollY = window.scrollY;
+                const heroHeight = document.getElementById("home").offsetHeight;
+
+                // Only animate while hero is in view
+                if (scrollY < heroHeight) {
+                  const progress = scrollY / heroHeight;
+                  const translateY = scrollY * 0.12; // Slower than content = parallax
+                  const scale = 1 + progress * 0.08; // Slight scale up on scroll
+                  const opacity = Math.max(0, 0.11 - progress * 0.11);
+
+                  logoEl.style.transform = `translate(-50%, calc(-50% + ${translateY}px)) scale(${scale})`;
+                  logoEl.style.opacity = opacity;
+                }
+                ticking = false;
+              });
+              ticking = true;
+            }
+          },
+          { passive: true },
+        );
+      })();
+    </script>
+  </body>
+</html>
